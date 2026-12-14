@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowPy Studio - Flowchart to Python, C &amp; C++</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #0b0f19;
+      --bg-panel: #111827;
+      --bg-card: #1e293b;
+      --bg-elevated: #0f172a;
+      --border: #263147;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --grid-dot: rgba(148, 163, 184, 0.22);
+      --code-bg: #080c14;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    body.light-theme {
+      --bg-main: #f1f5f9;
+      --bg-panel: #ffffff;
+      --bg-card: #f8fafc;
+      --bg-elevated: #e2e8f0;
+      --border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --grid-dot: rgba(15, 23, 42, 0.16);
+      --code-bg: #f8fafc;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Kanit', sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    header {
+      height: 64px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      gap: 12px;
+      z-index: 30;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .brand-text p {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .badge-free {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #34d399;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    body.light-theme .badge-free {
+      color: #059669;
+    }
+
+    .btn {
+      font-family: 'Kanit', sans-serif;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-business {
+      background: rgba(99, 102, 241, 0.18);
+      border-color: rgba(129, 140, 248, 0.45);
+      color: #a5b4fc;
+    }
+
+    body.light-theme .btn-business {
+      color: #4f46e5;
+    }
+
+    .btn-run {
+      background: #f59e0b;
+      border-color: #d97706;
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .btn-step {
+      background: rgba(59, 130, 246, 0.18);
+      border-color: rgba(59, 130, 246, 0.5);
+      color: #60a5fa;
+    }
+
+    body.light-theme .btn-step {
+      color: #1d4ed8;
+    }
+
+    .btn-png {
+      background: #10b981;
+      border-color: #059669;
+      color: #052e16;
+      font-weight: 600;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #f87171;
+    }
+
+    body.light-theme .btn-danger {
+      color: #dc2626;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .workspace {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      position: relative;
+    }
+
+    .sidebar-left {
+      width: 245px;
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      z-index: 20;
+      flex-shrink: 0;
+      transition: margin-left 0.2s ease;
+    }
+
+    .sidebar-left.collapsed {
+      margin-left: -245px;
+    }
+
+    .panel-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .symbol-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.15s ease;
+    }
+
+    .symbol-card:hover {
+      border-color: var(--accent);
+    }
+
+    .symbol-preview {
+      width: 48px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .symbol-info h4 {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .symbol-info span {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .hint-box {
+      margin-top: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .hint-box strong {
+      color: var(--text-main);
+    }
+
+    .canvas-wrapper {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-main);
+      background-image: radial-gradient(var(--grid-dot) 1.3px, transparent 1.3px);
+      background-size: 24px 24px;
+      cursor: grab;
+    }
+
+    .canvas-wrapper.panning {
+      cursor: grabbing;
+    }
+
+    #viewport {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4000px;
+      height: 4000px;
+      transform-origin: 0 0;
+    }
+
+    #edges-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4000px;
+      height: 4000px;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    #edges-svg .edge-hit {
+      pointer-events: stroke;
+      cursor: pointer;
+    }
+
+    #nodes-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4000px;
+      height: 4000px;
+    }
+
+    .flow-node {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: move;
+    }
+
+    .flow-node.selected .node-shape-svg {
+      filter: drop-shadow(0 0 0 2px #38bdf8) drop-shadow(0 8px 18px rgba(56, 189, 248, 0.35));
+    }
+
+    .flow-node.active-step .node-shape-svg {
+      filter: drop-shadow(0 0 12px #f59e0b);
+    }
+
+    .node-shape-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .node-label {
+      position: relative;
+      z-index: 2;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+      padding: 0 22px;
+      line-height: 1.25;
+      pointer-events: none;
+      word-break: break-word;
+    }
+
+    .flow-node[data-type="terminator"] .node-label { color: #1e1b08; }
+    .flow-node[data-type="process"] .node-label { color: #082f49; }
+    .flow-node[data-type="io"] .node-label { color: #3b0764; padding: 0 28px; }
+    .flow-node[data-type="decision"] .node-label { color: #1e1b4b; padding: 0 34px; font-size: 13px; }
+    .flow-node[data-type="connector"] .node-label { color: #ffffff; padding: 0; font-size: 14px; }
+
+    /* Ports */
+    .port {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid #0f172a;
+      z-index: 6;
+      cursor: crosshair;
+      transition: transform 0.12s ease;
+    }
+
+    .port:hover {
+      transform: translate(-50%, -50%) scale(1.35) !important;
+    }
+
+    .port-in {
+      top: 0;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #0ea5e9;
+    }
+
+    .port-out {
+      bottom: 0;
+      left: 50%;
+      transform: translate(-50%, 50%);
+      background: #334155;
+      border-color: #94a3b8;
+    }
+
+    /* Yes = Left vertex of Decision */
+    .port-yes {
+      top: 50%;
+      left: 0;
+      transform: translate(-50%, -50%);
+      background: #10b981;
+    }
+
+    /* No = Right vertex of Decision */
+    .port-no {
+      top: 50%;
+      right: 0;
+      transform: translate(50%, -50%);
+      background: #ef4444;
+    }
+
+    /* Else-If = Bottom vertex of Decision */
+    .port-elseif {
+      bottom: 0;
+      left: 50%;
+      transform: translate(-50%, 50%);
+      background: #818cf8;
+    }
+
+    .port-tag {
+      position: absolute;
+      font-size: 11px;
+      font-weight: 600;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 4;
+    }
+
+    .port-tag-yes {
+      top: -22px;
+      left: -18px;
+      color: #10b981;
+    }
+
+    .port-tag-no {
+      top: -22px;
+      right: -18px;
+      color: #ef4444;
+    }
+
+    .port-tag-elseif {
+      bottom: -22px;
+      left: calc(50% + 12px);
+      color: #a5b4fc;
+    }
+
+    .canvas-controls {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      z-index: 15;
+    }
+
+    .zoom-label {
+      font-size: 12px;
+      font-weight: 600;
+      min-width: 44px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .sidebar-right {
+      width: 380px;
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 20;
+      flex-shrink: 0;
+      transition: margin-right 0.2s ease;
+    }
+
+    .sidebar-right.collapsed {
+      margin-right: -380px;
+    }
+
+    .code-header {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .lang-tabs {
+      display: flex;
+      background: var(--bg-elevated);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      gap: 3px;
+    }
+
+    .lang-tab {
+      font-family: 'Fira Code', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .lang-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .code-body {
+      flex: 1;
+      background: var(--code-bg);
+      padding: 14px;
+      overflow: auto;
+      font-family: 'Fira Code', monospace;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #e2e8f0;
+      white-space: pre;
+      user-select: text;
+    }
+
+    body.light-theme .code-body {
+      color: #0f172a;
+    }
+
+    .output-panel {
+      height: 215px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-panel);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .output-header {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .output-console {
+      flex: 1;
+      padding: 10px 12px;
+      overflow-y: auto;
+      font-family: 'Fira Code', monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      background: var(--code-bg);
+      color: #34d399;
+      user-select: text;
+    }
+
+    body.light-theme .output-console {
+      color: #047857;
+    }
+
+    .console-line { margin-bottom: 4px; }
+    .console-line.step-info { color: #93c5fd; }
+    body.light-theme .console-line.step-info { color: #1d4ed8; }
+    .console-line.error { color: #f87171; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    input[type="text"],
+    select {
+      font-family: 'Kanit', sans-serif;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    .elseif-section {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .elseif-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .elseif-item {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .plan-feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+
+    .plan-feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">FP</div>
+      <div class="brand-text">
+        <h1>FlowPy Studio</h1>
+        <p>วาดผังงานสัญลักษณ์มาตรฐาน &amp; แปลงเป็น Python / C / C++</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <span class="badge-free">✓ Free Plan (Python, C, C++)</span>
+      <button class="btn btn-business" id="btn-business">💼 Business $10/mo</button>
+      <button class="btn" id="btn-edit-selected">✏️ แก้ไขที่เลือก</button>
+      <button class="btn btn-run" id="btn-run">▶ จำลองรัน</button>
+      <button class="btn btn-step" id="btn-step">⏭ ทีละสเต็ป</button>
+      <button class="btn btn-png" id="btn-export-png">🖼 บันทึก PNG</button>
+      <button class="btn btn-danger" id="btn-clear">🗑 ล้างกระดาน</button>
+      <button class="btn" id="btn-toggle-left">◧ สัญลักษณ์</button>
+      <button class="btn" id="btn-toggle-right">&lt;/&gt; โค้ด</button>
+      <button class="btn" id="btn-theme">☀️</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar-left" id="sidebar-left">
+      <div class="panel-title">สัญลักษณ์ผังงานมาตรฐาน</div>
+
+      <div class="symbol-card" data-add-type="terminator">
+        <div class="symbol-preview">
+          <svg width="46" height="26" viewBox="0 0 46 26">
+            <rect x="2" y="2" width="42" height="22" rx="11" fill="#fde047" stroke="#eab308" stroke-width="2" />
+          </svg>
+        </div>
+        <div class="symbol-info">
+          <h4>เริ่มต้น / สิ้นสุด</h4>
+          <span>Terminator</span>
+        </div>
+      </div>
+
+      <div class="symbol-card" data-add-type="process">
+        <div class="symbol-preview">
+          <svg width="46" height="26" viewBox="0 0 46 26">
+            <rect x="2" y="2" width="42" height="22" rx="3" fill="#7dd3fc" stroke="#0284c7" stroke-width="2" />
+          </svg>
+        </div>
+        <div class="symbol-info">
+          <h4>กระบวนการ</h4>
+          <span>Process (คำนวณ/กำหนดค่า)</span>
+        </div>
+      </div>
+
+      <div class="symbol-card" data-add-type="io">
+        <div class="symbol-preview">
+          <svg width="46" height="26" viewBox="0 0 46 26">
+            <polygon points="10,2 44,2 36,24 2,24" fill="#f5d0fe" stroke="#c026d3" stroke-width="2" />
+          </svg>
+        </div>
+        <div class="symbol-info">
+          <h4>รับเข้า / แสดงผล</h4>
+          <span>Input / Output</span>
+        </div>
+      </div>
+
+      <div class="symbol-card" data-add-type="decision">
+        <div class="symbol-preview">
+          <svg width="46" height="30" viewBox="0 0 46 30">
+            <polygon points="23,2 44,15 23,28 2,15" fill="#c4b5fd" stroke="#7c3aed" stroke-width="2" />
+          </svg>
+        </div>
+        <div class="symbol-info">
+          <h4>การตัดสินใจ</h4>
+          <span>Yes ซ้าย | else if ล่าง | No ขวา</span>
+        </div>
+      </div>
+
+      <div class="symbol-card" data-add-type="connector">
+        <div class="symbol-preview">
+          <svg width="30" height="30" viewBox="0 0 30 30">
+            <circle cx="15" cy="15" r="12" fill="#f43f5e" stroke="#e11d48" stroke-width="2" />
+          </svg>
+        </div>
+        <div class="symbol-info">
+          <h4>จุดเชื่อมต่อในหน้า</h4>
+          <span>On-page Connector</span>
+        </div>
+      </div>
+
+      <button class="btn" id="btn-reset-preset" style="margin-top:4px; justify-content:center;">
+        ↺ โหลดตัวอย่างผังงาน
+      </button>
+
+      <div class="hint-box">
+        <strong>วิธีใช้งาน:</strong><br />
+        • <strong>Double-Click ที่สัญลักษณ์</strong> เพื่อแก้ไขตัวแปร เงื่อนไข และเพิ่ม <code>else if</code><br />
+        • <strong>Decision:</strong> ซ้าย = <code>ใช่ (Yes)</code>, ล่าง = <code>else if</code>, ขวา = <code>ไม่ (No)</code><br />
+        • <strong>คลิกซ้ายค้าง (M1)</strong> บนพื้นที่ว่างเพื่อเลื่อนกระดาน<br />
+        • <strong>คลิกที่เส้นลูกศร</strong> เพื่อลบเส้นเชื่อม
+      </div>
+    </aside>
+
+    <main class="canvas-wrapper" id="canvas-wrapper">
+      <div id="viewport">
+        <svg id="edges-svg">
+          <defs>
+            <marker id="arrow-default" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+              <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#64748b" />
+            </marker>
+            <marker id="arrow-yes" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+              <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#10b981" />
+            </marker>
+            <marker id="arrow-no" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+              <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#ef4444" />
+            </marker>
+            <marker id="arrow-elseif" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+              <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#818cf8" />
+            </marker>
+          </defs>
+          <g id="edges-group"></g>
+          <path id="temp-edge" d="" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6,5" marker-end="url(#arrow-default)" style="display:none;" />
+        </svg>
+        <div id="nodes-layer"></div>
+      </div>
+
+      <div class="canvas-controls">
+        <button class="btn" id="btn-zoom-out" style="padding:4px 9px;">−</button>
+        <span class="zoom-label" id="zoom-label">100%</span>
+        <button class="btn" id="btn-zoom-in" style="padding:4px 9px;">+</button>
+        <button class="btn" id="btn-zoom-reset" style="padding:4px 9px;">จัดกลาง</button>
+      </div>
+    </main>
+
+    <aside class="sidebar-right" id="sidebar-right">
+      <div class="code-header">
+        <div class="lang-tabs">
+          <button class="lang-tab active" data-lang="python">main.py</button>
+          <button class="lang-tab" data-lang="c">main.c</button>
+          <button class="lang-tab" data-lang="cpp">main.cpp</button>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn" id="btn-copy-code" style="padding:5px 9px; font-size:12px;">คัดลอก</button>
+          <button class="btn btn-primary" id="btn-download-code" style="padding:5px 9px; font-size:12px;">โหลดไฟล์</button>
+        </div>
+      </div>
+
+      <div class="code-body" id="code-output"></div>
+
+      <div class="output-panel">
+        <div class="output-header">
+          <span>🖥 Output Preview (จำลองผลลัพธ์)</span>
+          <button class="btn" id="btn-clear-console" style="padding:2px 8px; font-size:11px;">ล้างผล</button>
+        </div>
+        <div class="output-console" id="output-console">
+          <div class="console-line step-info">พร้อมจำลองการทำงาน กด "▶ จำลองรัน" หรือ "⏭ ทีละสเต็ป"</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Double-Click Node Editor Modal -->
+  <div class="modal-backdrop" id="node-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">แก้ไขสัญลักษณ์</h3>
+        <button class="btn" id="btn-close-modal" style="padding:4px 9px;">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-danger" id="btn-delete-node">🗑 ลบสัญลักษณ์นี้</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" id="btn-cancel-modal">ยกเลิก</button>
+          <button class="btn btn-primary" id="btn-save-modal">บันทึกการแก้ไข</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Business Plan Modal -->
+  <div class="modal-backdrop" id="business-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>💼 FlowPy Business Plan — $10 / month</h3>
+        <button class="btn" id="btn-close-business" style="padding:4px 9px;">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13.5px; color:var(--text-muted); line-height:1.5;">
+          ออกแบบมาสำหรับคนทำงานออฟฟิศ นักวิเคราะห์ระบบ และนักพัฒนาที่ต้องการเปลี่ยนผังงานและ Workflow เป็นโค้ดหลายภาษาพร้อมใช้งานทันที
+        </p>
+        <ul class="plan-feature-list">
+          <li>✅ <strong>Multi-Language Code Export:</strong> ปลดล็อก JavaScript, TypeScript, SQL และ Luau เพิ่มจาก Free Plan (Python, C, C++)</li>
+          <li>✅ <strong>Office &amp; Approval Templates:</strong> เทมเพลตผังอนุมัติงาน คำนวณค่าคอมมิชชัน และเงื่อนไขธุรกิจสำเร็จรูป</li>
+          <li>✅ <strong>Unlimited Cloud Projects &amp; SVG Export:</strong> บันทึกโปรเจกต์ไม่จำกัดและส่งออกภาพเวกเตอร์คมชัดสำหรับสไลด์นำเสนอ</li>
+          <li>✅ <strong>Flow Lint &amp; Multi-Scenario Test:</strong> ตรวจสอบจุดเชื่อมต่อตกหล่นและจำลองชุดข้อมูลทดสอบอัตโนมัติ</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <span style="font-size:12px; color:var(--text-muted);">* นักเรียนและนักศึกษาใช้งาน Free Plan ได้ฟรีตลอดชีพ</span>
+        <button class="btn btn-primary" id="btn-ok-business">เข้าใจแล้ว</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const NODE_DIMENSIONS = {
+      terminator: { w: 156, h: 52 },
+      process: { w: 184, h: 60 },
+      io: { w: 204, h: 62 },
+      decision: { w: 176, h: 108 },
+      connector: { w: 46, h: 46 }
+    };
+
+    let nodes = [];
+    let edges = [];
+    let selectedNodeId = null;
+    let editingNodeId = null;
+    let currentLang = 'python';
+
+    let panX = 120;
+    let panY = 30;
+    let scale = 1;
+    let isPanning = false;
+    let panStartX = 0;
+    let panStartY = 0;
+
+    let draggingNodeId = null;
+    let dragOffsetX = 0;
+    let dragOffsetY = 0;
+    let lastClickTracker = { id: null, time: 0 };
+
+    let connectingFrom = null;
+    let stepCursorNodeId = null;
+    let simVariables = {};
+
+    const canvasWrapper = document.getElementById('canvas-wrapper');
+    const viewport = document.getElementById('viewport');
+    const nodesLayer = document.getElementById('nodes-layer');
+    const edgesGroup = document.getElementById('edges-group');
+    const tempEdge = document.getElementById('temp-edge');
+    const codeOutput = document.getElementById('code-output');
+    const outputConsole = document.getElementById('output-console');
+    const zoomLabel = document.getElementById('zoom-label');
+
+    function loadDefaultPreset() {
+      nodes = [
+        { id: 'n1', type: 'terminator', subtype: 'start', label: 'เริ่มต้น', x: 269, y: 24 },
+        { id: 'n2', type: 'io', subtype: 'input', label: 'รับคะแนน score', varName: 'score', varType: 'int', sampleValue: '75', x: 245, y: 112 },
+        {
+          id: 'n3',
+          type: 'decision',
+          label: 'score >= 80',
+          condition: 'score >= 80',
+          elseIfs: [{ id: 'ei_1', condition: 'score >= 50', targetId: 'n4b' }],
+          x: 259,
+          y: 215
+        },
+        { id: 'n4a', type: 'io', subtype: 'output', label: 'แสดงผล "เกรด A"', outputExpr: '"เกรด A"', x: 15, y: 385 },
+        { id: 'n4b', type: 'io', subtype: 'output', label: 'แสดงผล "สอบผ่าน"', outputExpr: '"สอบผ่าน"', x: 245, y: 385 },
+        { id: 'n4c', type: 'io', subtype: 'output', label: 'แสดงผล "ไม่ผ่าน"', outputExpr: '"ไม่ผ่าน"', x: 475, y: 385 },
+        { id: 'n5', type: 'connector', label: '1', x: 324, y: 495 },
+        { id: 'n6', type: 'terminator', subtype: 'end', label: 'สิ้นสุด', x: 269, y: 580 }
+      ];
+
+      edges = [
+        { id: 'e1', from: 'n1', fromPort: 'out', to: 'n2' },
+        { id: 'e2', from: 'n2', fromPort: 'out', to: 'n3' },
+        { id: 'e3', from: 'n3', fromPort: 'yes', to: 'n4a' },
+        { id: 'e4', from: 'n3', fromPort: 'no', to: 'n4c' },
+        { id: 'e5', from: 'n4a', fromPort: 'out', to: 'n5' },
+        { id: 'e6', from: 'n4b', fromPort: 'out', to: 'n5' },
+        { id: 'e7', from: 'n4c', fromPort: 'out', to: 'n5' },
+        { id: 'e8', from: 'n5', fromPort: 'out', to: 'n6' }
+      ];
+
+      resetSimulationState();
+      renderAll();
+    }
+
+    function updateViewportTransform() {
+      viewport.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+      zoomLabel.textContent = `${Math.round(scale * 100)}%`;
+    }
+
+    function screenToCanvas(clientX, clientY) {
+      const rect = canvasWrapper.getBoundingClientRect();
+      return {
+        x: (clientX - rect.left - panX) / scale,
+        y: (clientY - rect.top - panY) / scale
+      };
+    }
+
+    function getNodeSize(node) {
+      return NODE_DIMENSIONS[node.type] || { w: 160, h: 56 };
+    }
+
+    // Exact port coordinates:
+    // Decision: yes = LEFT vertex, elseif = BOTTOM vertex, no = RIGHT vertex
+    function getPortCoords(node, portType) {
+      const { w, h } = getNodeSize(node);
+      if (portType === 'in') {
+        return { x: node.x + w / 2, y: node.y };
+      }
+      if (node.type === 'decision') {
+        if (portType === 'yes') {
+          return { x: node.x, y: node.y + h / 2 };
+        }
+        if (portType === 'no') {
+          return { x: node.x + w, y: node.y + h / 2 };
+        }
+        if (portType === 'elseif') {
+          return { x: node.x + w / 2, y: node.y + h };
+        }
+      }
+      return { x: node.x + w / 2, y: node.y + h };
+    }
+
+    function buildNodeShapeSVG(node) {
+      const { w, h } = getNodeSize(node);
+      if (node.type === 'terminator') {
+        return `<svg class="node-shape-svg" viewBox="0 0 ${w} ${h}">
+          <rect x="2" y="2" width="${w - 4}" height="${h - 4}" rx="${(h - 4) / 2}" fill="#fde047" stroke="#ca8a04" stroke-width="2.2" />
+        </svg>`;
+      }
+      if (node.type === 'process') {
+        return `<svg class="node-shape-svg" viewBox="0 0 ${w} ${h}">
+          <rect x="2" y="2" width="${w - 4}" height="${h - 4}" rx="6" fill="#7dd3fc" stroke="#0284c7" stroke-width="2.2" />
+        </svg>`;
+      }
+      if (node.type === 'io') {
+        const skew = 22;
+        return `<svg class="node-shape-svg" viewBox="0 0 ${w} ${h}">
+          <polygon points="${skew},2 ${w - 2},2 ${w - skew},${h - 2} 2,${h - 2}" fill="#f5d0fe" stroke="#c026d3" stroke-width="2.2" stroke-linejoin="round" />
+        </svg>`;
+      }
+      if (node.type === 'decision') {
+        return `<svg class="node-shape-svg" viewBox="0 0 ${w} ${h}">
+          <polygon points="${w / 2},2 ${w - 2},${h / 2} ${w / 2},${h - 2} 2,${h / 2}" fill="#c4b5fd" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round" />
+        </svg>`;
+      }
+      const r = w / 2 - 2;
+      return `<svg class="node-shape-svg" viewBox="0 0 ${w} ${h}">
+        <circle cx="${w / 2}" cy="${h / 2}" r="${r}" fill="#f43f5e" stroke="#be123c" stroke-width="2.2" />
+      </svg>`;
+    }
+
+    function syncSelectedVisual() {
+      document.querySelectorAll('.flow-node').forEach(el => {
+        el.classList.toggle('selected', el.dataset.id === selectedNodeId);
+        el.classList.toggle('active-step', el.dataset.id === stepCursorNodeId);
+      });
+    }
+
+    function renderNodes() {
+      nodesLayer.innerHTML = '';
+      nodes.forEach(node => {
+        const { w, h } = getNodeSize(node);
+        const el = document.createElement('div');
+        el.className = 'flow-node';
+        if (node.id === selectedNodeId) el.classList.add('selected');
+        if (node.id === stepCursorNodeId) el.classList.add('active-step');
+        el.dataset.id = node.id;
+        el.dataset.type = node.type;
+        el.style.left = `${node.x}px`;
+        el.style.top = `${node.y}px`;
+        el.style.width = `${w}px`;
+        el.style.height = `${h}px`;
+
+        let portsHtml = '';
+        if (!(node.type === 'terminator' && node.subtype === 'start')) {
+          portsHtml += `<div class="port port-in" data-port="in" title="จุดรับเส้นเข้า"></div>`;
+        }
+
+        if (node.type === 'decision') {
+          portsHtml += `
+            <div class="port port-yes" data-port="yes" title="ลากเส้นทาง ใช่ (Yes) ด้านซ้าย"></div>
+            <span class="port-tag port-tag-yes">ใช่ (Yes)</span>
+            <div class="port port-elseif" data-port="elseif" title="จุดออกของ else if ด้านล่าง (ดับเบิลคลิกเพื่อตั้งค่า)"></div>
+            <div class="port port-no" data-port="no" title="ลากเส้นทาง ไม่ (No) ด้านขวา"></div>
+            <span class="port-tag port-tag-no">ไม่ (No)</span>
+          `;
+        } else if (!(node.type === 'terminator' && node.subtype === 'end')) {
+          portsHtml += `<div class="port port-out" data-port="out" title="ลากเส้นเชื่อมต่อไปยังโหนดถัดไป"></div>`;
+        }
+
+        el.innerHTML = `
+          ${buildNodeShapeSVG(node)}
+          <div class="node-label">${escapeHtml(node.label)}</div>
+          ${portsHtml}
+        `;
+
+        el.addEventListener('mousedown', (e) => {
+          if (e.button !== 0) return;
+          if (e.target.classList.contains('port')) return;
+          e.stopPropagation();
+
+          selectedNodeId = node.id;
+          syncSelectedVisual();
+
+          const now = Date.now();
+          if (lastClickTracker.id === node.id && now - lastClickTracker.time < 450) {
+            lastClickTracker = { id: null, time: 0 };
+            draggingNodeId = null;
+            openNodeEditor(node.id);
+            return;
+          }
+          lastClickTracker = { id: node.id, time: now };
+
+          draggingNodeId = node.id;
+          const pt = screenToCanvas(e.clientX, e.clientY);
+          dragOffsetX = pt.x - node.x;
+          dragOffsetY = pt.y - node.y;
+        });
+
+        el.addEventListener('dblclick', (e) => {
+          e.stopPropagation();
+          draggingNodeId = null;
+          openNodeEditor(node.id);
+        });
+
+        el.querySelectorAll('.port').forEach(portEl => {
+          portEl.addEventListener('mousedown', (e) => {
+            if (e.button !== 0) return;
+            e.stopPropagation();
+            const pType = portEl.dataset.port;
+            if (pType === 'in') return;
+            if (pType === 'elseif') {
+              openNodeEditor(node.id);
+              return;
+            }
+            connectingFrom = { nodeId: node.id, portType: pType };
+            const start = getPortCoords(node, pType);
+            tempEdge.style.display = 'block';
+            tempEdge.setAttribute('d', computeBezierPath(start, start, pType));
+          });
+
+          portEl.addEventListener('mouseup', (e) => {
+            e.stopPropagation();
+            if (!connectingFrom) return;
+            if (connectingFrom.nodeId !== node.id) {
+              edges = edges.filter(
+                edge => !(edge.from === connectingFrom.nodeId && edge.fromPort === connectingFrom.portType)
+              );
+              edges.push({
+                id: 'e_' + Date.now(),
+                from: connectingFrom.nodeId,
+                fromPort: connectingFrom.portType,
+                to: node.id
+              });
+              renderEdges();
+              updateGeneratedCode();
+            }
+            connectingFrom = null;
+            tempEdge.style.display = 'none';
+          });
+        });
+
+        nodesLayer.appendChild(el);
+      });
+    }
+
+    function computeBezierPath(p1, p2, fromPort) {
+      const dy = Math.abs(p2.y - p1.y);
+      const dx = Math.abs(p2.x - p1.x);
+      const offset = Math.max(48, Math.min(130, Math.max(dy * 0.5, dx * 0.45)));
+
+      let cp1 = { x: p1.x, y: p1.y + offset };
+      let cp2 = { x: p2.x, y: p2.y - offset };
+
+      if (fromPort === 'yes') {
+        // Exits LEFT vertex of Decision
+        cp1 = { x: p1.x - offset, y: p1.y };
+        cp2 = { x: p2.x, y: p2.y - offset };
+      } else if (fromPort === 'no') {
+        // Exits RIGHT vertex of Decision
+        cp1 = { x: p1.x + offset, y: p1.y };
+        cp2 = { x: p2.x, y: p2.y - offset };
+      } else if (fromPort === 'elseif') {
+        // Exits BOTTOM vertex of Decision
+        cp1 = { x: p1.x, y: p1.y + offset };
+        cp2 = { x: p2.x, y: p2.y - offset };
+      }
+
+      return `M ${p1.x} ${p1.y} C ${cp1.x} ${cp1.y}, ${cp2.x} ${cp2.y}, ${p2.x} ${p2.y}`;
+    }
+
+    function renderEdges() {
+      edgesGroup.innerHTML = '';
+
+      const allEdges = [...edges];
+      nodes.forEach(n => {
+        if (n.type === 'decision' && Array.isArray(n.elseIfs)) {
+          n.elseIfs.forEach((ei, idx) => {
+            if (ei.targetId && nodes.some(t => t.id === ei.targetId)) {
+              allEdges.push({
+                id: `virtual_${n.id}_${ei.id}`,
+                from: n.id,
+                fromPort: 'elseif',
+                to: ei.targetId,
+                label: `else if (${ei.condition})`,
+                isElseIf: true,
+                elseIfIndex: idx
+              });
+            }
+          });
+        }
+      });
+
+      allEdges.forEach(edge => {
+        const fromNode = nodes.find(n => n.id === edge.from);
+        const toNode = nodes.find(n => n.id === edge.to);
+        if (!fromNode || !toNode) return;
+
+        const p1 = getPortCoords(fromNode, edge.fromPort);
+        const p2 = getPortCoords(toNode, 'in');
+        const d = computeBezierPath(p1, p2, edge.fromPort);
+
+        let stroke = '#64748b';
+        let marker = 'url(#arrow-default)';
+        if (edge.fromPort === 'yes') {
+          stroke = '#10b981';
+          marker = 'url(#arrow-yes)';
+        } else if (edge.fromPort === 'no') {
+          stroke = '#ef4444';
+          marker = 'url(#arrow-no)';
+        } else if (edge.fromPort === 'elseif') {
+          stroke = '#818cf8';
+          marker = 'url(#arrow-elseif)';
+        }
+
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+
+        const visiblePath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        visiblePath.setAttribute('d', d);
+        visiblePath.setAttribute('fill', 'none');
+        visiblePath.setAttribute('stroke', stroke);
+        visiblePath.setAttribute('stroke-width', '2.4');
+        visiblePath.setAttribute('marker-end', marker);
+        if (edge.isElseIf) {
+          visiblePath.setAttribute('stroke-dasharray', '6,4');
+        }
+        g.appendChild(visiblePath);
+
+        if (edge.label) {
+          const midX = (p1.x + p2.x) / 2 + 8;
+          const midY = (p1.y + p2.y) / 2 + (edge.elseIfIndex || 0) * 14;
+          const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          text.setAttribute('x', midX);
+          text.setAttribute('y', midY);
+          text.setAttribute('fill', '#a5b4fc');
+          text.setAttribute('font-size', '11');
+          text.setAttribute('font-family', 'Fira Code, monospace');
+          text.setAttribute('text-anchor', 'start');
+          text.textContent = edge.label;
+          g.appendChild(text);
+        }
+
+        if (!edge.isElseIf) {
+          const hitPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          hitPath.setAttribute('d', d);
+          hitPath.setAttribute('fill', 'none');
+          hitPath.setAttribute('stroke', 'transparent');
+          hitPath.setAttribute('stroke-width', '14');
+          hitPath.classList.add('edge-hit');
+          hitPath.addEventListener('click', (e) => {
+            e.stopPropagation();
+            edges = edges.filter(item => item.id !== edge.id);
+            renderEdges();
+            updateGeneratedCode();
+          });
+          g.appendChild(hitPath);
+        }
+
+        edgesGroup.appendChild(g);
+      });
+    }
+
+    function renderAll() {
+      updateViewportTransform();
+      renderNodes();
+      renderEdges();
+      updateGeneratedCode();
+    }
+
+    // --- Modal Editor ---
+    const nodeModal = document.getElementById('node-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+
+    function openNodeEditor(nodeId) {
+      const node = nodes.find(n => n.id === nodeId);
+      if (!node) return;
+      editingNodeId = nodeId;
+      selectedNodeId = nodeId;
+      syncSelectedVisual();
+
+      if (node.type === 'terminator') {
+        modalTitle.textContent = 'แก้ไขจุดเริ่มต้น / สิ้นสุด (Terminator)';
+        modalBody.innerHTML = `
+          <div class="form-group">
+            <label>ประเภทจุดทำงาน</label>
+            <select id="edit-subtype">
+              <option value="start" ${node.subtype === 'start' ? 'selected' : ''}>เริ่มต้น (Start)</option>
+              <option value="end" ${node.subtype === 'end' ? 'selected' : ''}>สิ้นสุด (End)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>ข้อความแสดงบนสัญลักษณ์</label>
+            <input type="text" id="edit-label" value="${escapeAttr(node.label)}" />
+          </div>
+        `;
+      } else if (node.type === 'process') {
+        modalTitle.textContent = 'แก้ไขกระบวนการ (Process)';
+        modalBody.innerHTML = `
+          <div class="form-row">
+            <div class="form-group">
+              <label>ชื่อตัวแปร</label>
+              <input type="text" id="edit-varname" value="${escapeAttr(node.varName || 'result')}" />
+            </div>
+            <div class="form-group">
+              <label>ชนิดข้อมูล (C / C++)</label>
+              <select id="edit-vartype">
+                <option value="int" ${node.varType === 'int' ? 'selected' : ''}>int (จำนวนเต็ม)</option>
+                <option value="float" ${node.varType === 'float' ? 'selected' : ''}>float (ทศนิยม)</option>
+                <option value="string" ${node.varType === 'string' ? 'selected' : ''}>string (ข้อความ)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>นิพจน์ / สูตรคำนวณ</label>
+            <input type="text" id="edit-expr" value="${escapeAttr(node.expr || 'score + 10')}" />
+          </div>
+          <div class="form-group">
+            <label>ข้อความแสดงบนกล่อง (เว้นว่างเพื่อสร้างอัตโนมัติ)</label>
+            <input type="text" id="edit-label" value="${escapeAttr(node.label)}" />
+          </div>
+        `;
+      } else if (node.type === 'io') {
+        modalTitle.textContent = 'แก้ไขรับเข้า / แสดงผล (Input / Output)';
+        modalBody.innerHTML = `
+          <div class="form-group">
+            <label>โหมดการทำงาน</label>
+            <select id="edit-subtype">
+              <option value="input" ${node.subtype === 'input' ? 'selected' : ''}>รับข้อมูลเข้า (Input)</option>
+              <option value="output" ${node.subtype === 'output' ? 'selected' : ''}>แสดงผลข้อมูลออก (Output)</option>
+            </select>
+          </div>
+          <div id="io-dynamic-fields"></div>
+          <div class="form-group">
+            <label>ข้อความแสดงบนสัญลักษณ์ (เว้นว่างเพื่ออัปเดตอัตโนมัติ)</label>
+            <input type="text" id="edit-label" value="${escapeAttr(node.label)}" />
+          </div>
+        `;
+
+        const renderIoFields = () => {
+          const st = document.getElementById('edit-subtype').value;
+          const container = document.getElementById('io-dynamic-fields');
+          if (st === 'input') {
+            container.innerHTML = `
+              <div class="form-row">
+                <div class="form-group">
+                  <label>ชื่อตัวแปรที่รับค่า</label>
+                  <input type="text" id="edit-varname" value="${escapeAttr(node.varName || 'score')}" />
+                </div>
+                <div class="form-group">
+                  <label>ชนิดตัวแปร</label>
+                  <select id="edit-vartype">
+                    <option value="int" ${(node.varType || 'int') === 'int' ? 'selected' : ''}>int (จำนวนเต็ม)</option>
+                    <option value="float" ${node.varType === 'float' ? 'selected' : ''}>float (ทศนิยม)</option>
+                    <option value="string" ${node.varType === 'string' ? 'selected' : ''}>string (ข้อความ)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group" style="margin-top:8px;">
+                <label>ค่าเริ่มต้นสำหรับโหมดจำลองรัน</label>
+                <input type="text" id="edit-sample" value="${escapeAttr(node.sampleValue || '75')}" />
+              </div>
+            `;
+          } else {
+            container.innerHTML = `
+              <div class="form-group">
+                <label>สิ่งที่ต้องการแสดงผล (ใส่ " " สำหรับข้อความ หรือใส่ชื่อตัวแปร)</label>
+                <input type="text" id="edit-output-expr" value="${escapeAttr(node.outputExpr || '"สอบผ่าน"')}" />
+              </div>
+            `;
+          }
+        };
+        renderIoFields();
+        document.getElementById('edit-subtype').addEventListener('change', renderIoFields);
+      } else if (node.type === 'decision') {
+        modalTitle.textContent = 'แก้ไขการตัดสินใจ (Decision & Else If)';
+        const otherNodes = nodes.filter(n => n.id !== node.id);
+        const targetOptionsHtml = (selectedId) => {
+          let opts = `<option value="">-- เลือกโหนดปลายทาง --</option>`;
+          otherNodes.forEach(o => {
+            opts += `<option value="${o.id}" ${o.id === selectedId ? 'selected' : ''}>${escapeHtml(o.label)}</option>`;
+          });
+          return opts;
+        };
+
+        const elseIfs = Array.isArray(node.elseIfs) ? [...node.elseIfs] : [];
+
+        modalBody.innerHTML = `
+          <div class="form-group">
+            <label>เงื่อนไขหลัก if (ออกทางซ้าย: ใช่ / Yes)</label>
+            <input type="text" id="edit-condition" value="${escapeAttr(node.condition || node.label)}" />
+          </div>
+          <div class="elseif-section">
+            <div class="elseif-header">
+              <strong style="font-size:13px;">เงื่อนไขเพิ่มเติม else if / elif (ออกด้านล่าง)</strong>
+              <button type="button" class="btn btn-primary" id="btn-add-elseif" style="padding:4px 10px; font-size:12px;">+ เพิ่ม else if</button>
+            </div>
+            <div id="elseif-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+        `;
+
+        const renderElseIfList = () => {
+          const listEl = document.getElementById('elseif-list');
+          if (elseIfs.length === 0) {
+            listEl.innerHTML = `<div style="font-size:12px; color:var(--text-muted);">ยังไม่มีเงื่อนไข else if กด "+ เพิ่ม else if" เพื่อเพิ่มทางเลือกด้านล่าง</div>`;
+            return;
+          }
+          listEl.innerHTML = '';
+          elseIfs.forEach((item, index) => {
+            const row = document.createElement('div');
+            row.className = 'elseif-item';
+            row.innerHTML = `
+              <input type="text" class="ei-cond" value="${escapeAttr(item.condition)}" placeholder="เช่น score >= 50" />
+              <select class="ei-target">${targetOptionsHtml(item.targetId)}</select>
+              <button type="button" class="btn btn-danger" style="padding:5px 8px;">✕</button>
+            `;
+            row.querySelector('.ei-cond').addEventListener('input', (e) => {
+              elseIfs[index].condition = e.target.value;
+            });
+            row.querySelector('.ei-target').addEventListener('change', (e) => {
+              elseIfs[index].targetId = e.target.value;
+            });
+            row.querySelector('button').addEventListener('click', () => {
+              elseIfs.splice(index, 1);
+              renderElseIfList();
+            });
+            listEl.appendChild(row);
+          });
+        };
+
+        renderElseIfList();
+        document.getElementById('btn-add-elseif').addEventListener('click', () => {
+          elseIfs.push({
+            id: 'ei_' + Date.now(),
+            condition: 'score >= 50',
+            targetId: otherNodes[0] ? otherNodes[0].id : ''
+          });
+          renderElseIfList();
+        });
+
+        nodeModal._tempElseIfs = elseIfs;
+      } else if (node.type === 'connector') {
+        modalTitle.textContent = 'แก้ไขจุดเชื่อมต่อ (On-page Connector)';
+        modalBody.innerHTML = `
+          <div class="form-group">
+            <label>หมายเลขหรือตัวอักษรกำกับจุดเชื่อมต่อ</label>
+            <input type="text" id="edit-label" value="${escapeAttr(node.label)}" maxlength="4" />
+          </div>
+        `;
+      }
+
+      nodeModal.classList.add('open');
+    }
+
+    document.getElementById('btn-edit-selected').addEventListener('click', () => {
+      if (selectedNodeId) {
+        openNodeEditor(selectedNodeId);
+      } else if (nodes.length > 0) {
+        openNodeEditor(nodes[0].id);
+      }
+    });
+
+    document.getElementById('btn-save-modal').addEventListener('click', () => {
+      const node = nodes.find(n => n.id === editingNodeId);
+      if (!node) return;
+
+      if (node.type === 'terminator') {
+        node.subtype = document.getElementById('edit-subtype').value;
+        const lbl = document.getElementById('edit-label').value.trim();
+        node.label = lbl || (node.subtype === 'start' ? 'เริ่มต้น' : 'สิ้นสุด');
+      } else if (node.type === 'process') {
+        node.varName = document.getElementById('edit-varname').value.trim() || 'x';
+        node.varType = document.getElementById('edit-vartype').value;
+        node.expr = document.getElementById('edit-expr').value.trim() || '0';
+        const lbl = document.getElementById('edit-label').value.trim();
+        node.label = lbl || `${node.varName} = ${node.expr}`;
+      } else if (node.type === 'io') {
+        node.subtype = document.getElementById('edit-subtype').value;
+        const lbl = document.getElementById('edit-label').value.trim();
+        if (node.subtype === 'input') {
+          node.varName = document.getElementById('edit-varname').value.trim() || 'x';
+          node.varType = document.getElementById('edit-vartype').value;
+          node.sampleValue = document.getElementById('edit-sample').value.trim();
+          node.label = lbl || `รับค่า ${node.varName}`;
+        } else {
+          node.outputExpr = document.getElementById('edit-output-expr').value.trim() || '"Hello"';
+          node.label = lbl || `แสดงผล ${node.outputExpr}`;
+        }
+      } else if (node.type === 'decision') {
+        const cond = document.getElementById('edit-condition').value.trim() || 'x > 0';
+        node.condition = cond;
+        node.label = cond;
+        node.elseIfs = (nodeModal._tempElseIfs || []).filter(item => item.condition.trim() !== '');
+      } else if (node.type === 'connector') {
+        node.label = document.getElementById('edit-label').value.trim() || '1';
+      }
+
+      closeNodeModal();
+      renderAll();
+    });
+
+    document.getElementById('btn-delete-node').addEventListener('click', () => {
+      if (!editingNodeId) return;
+      nodes = nodes.filter(n => n.id !== editingNodeId);
+      edges = edges.filter(e => e.from !== editingNodeId && e.to !== editingNodeId);
+      nodes.forEach(n => {
+        if (Array.isArray(n.elseIfs)) {
+          n.elseIfs = n.elseIfs.filter(ei => ei.targetId !== editingNodeId);
+        }
+      });
+      if (selectedNodeId === editingNodeId) selectedNodeId = null;
+      closeNodeModal();
+      renderAll();
+    });
+
+    function closeNodeModal() {
+      nodeModal.classList.remove('open');
+      editingNodeId = null;
+    }
+
+    document.getElementById('btn-close-modal').addEventListener('click', closeNodeModal);
+    document.getElementById('btn-cancel-modal').addEventListener('click', closeNodeModal);
+
+    // --- Add Node ---
+    document.querySelectorAll('.symbol-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const type = card.dataset.addType;
+        const id = 'n_' + Date.now();
+        const center = screenToCanvas(
+          canvasWrapper.clientWidth / 2 + (Math.random() * 40 - 20),
+          canvasWrapper.clientHeight / 2 + (Math.random() * 40 - 20)
+        );
+
+        const newNode = { id, type, x: Math.round(center.x - 80), y: Math.round(center.y - 30), label: '' };
+        if (type === 'terminator') { newNode.subtype = 'end'; newNode.label = 'สิ้นสุด'; }
+        else if (type === 'process') { newNode.varName = 'total'; newNode.varType = 'int'; newNode.expr = 'score + 10'; newNode.label = 'total = score + 10'; }
+        else if (type === 'io') { newNode.subtype = 'output'; newNode.outputExpr = '"ผลลัพธ์"'; newNode.label = 'แสดงผล "ผลลัพธ์"'; }
+        else if (type === 'decision') { newNode.condition = 'score >= 50'; newNode.label = 'score >= 50'; newNode.elseIfs = []; }
+        else if (type === 'connector') { newNode.label = '1'; }
+
+        nodes.push(newNode);
+        selectedNodeId = id;
+        renderAll();
+      });
+    });
+
+    // --- Pan, Drag, Zoom ---
+    canvasWrapper.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      if (e.target === canvasWrapper || e.target === viewport || e.target.id === 'edges-svg' || e.target === nodesLayer) {
+        selectedNodeId = null;
+        syncSelectedVisual();
+        isPanning = true;
+        panStartX = e.clientX - panX;
+        panStartY = e.clientY - panY;
+        canvasWrapper.classList.add('panning');
+      }
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (isPanning) {
+        panX = e.clientX - panStartX;
+        panY = e.clientY - panStartY;
+        updateViewportTransform();
+      } else if (draggingNodeId) {
+        const node = nodes.find(n => n.id === draggingNodeId);
+        if (node) {
+          const pt = screenToCanvas(e.clientX, e.clientY);
+          node.x = Math.round(pt.x - dragOffsetX);
+          node.y = Math.round(pt.y - dragOffsetY);
+          const el = nodesLayer.querySelector(`.flow-node[data-id="${node.id}"]`);
+          if (el) {
+            el.style.left = `${node.x}px`;
+            el.style.top = `${node.y}px`;
+          }
+          renderEdges();
+        }
+      } else if (connectingFrom) {
+        const fromNode = nodes.find(n => n.id === connectingFrom.nodeId);
+        if (fromNode) {
+          const start = getPortCoords(fromNode, connectingFrom.portType);
+          const end = screenToCanvas(e.clientX, e.clientY);
+          tempEdge.setAttribute('d', computeBezierPath(start, end, connectingFrom.portType));
+        }
+      }
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (isPanning) {
+        isPanning = false;
+        canvasWrapper.classList.remove('panning');
+      }
+      draggingNodeId = null;
+      if (connectingFrom) {
+        connectingFrom = null;
+        tempEdge.style.display = 'none';
+      }
+    });
+
+    canvasWrapper.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.1 : -0.1;
+      const newScale = Math.min(2.0, Math.max(0.4, +(scale + delta).toFixed(2)));
+      const rect = canvasWrapper.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      panX = mx - ((mx - panX) / scale) * newScale;
+      panY = my - ((my - panY) / scale) * newScale;
+      scale = newScale;
+      updateViewportTransform();
+    }, { passive: false });
+
+    document.getElementById('btn-zoom-in').addEventListener('click', () => { scale = Math.min(2.0, +(scale + 0.1).toFixed(2)); updateViewportTransform(); });
+    document.getElementById('btn-zoom-out').addEventListener('click', () => { scale = Math.max(0.4, +(scale - 0.1).toFixed(2)); updateViewportTransform(); });
+    document.getElementById('btn-zoom-reset').addEventListener('click', () => { panX = 100; panY = 25; scale = 1; updateViewportTransform(); });
+
+    // --- Code Generator ---
+    function collectVariables() {
+      const vars = new Map();
+      nodes.forEach(n => {
+        if (n.type === 'io' && n.subtype === 'input' && n.varName) vars.set(n.varName, n.varType || 'int');
+        else if (n.type === 'process' && n.varName && !vars.has(n.varName)) vars.set(n.varName, n.varType || 'int');
+      });
+      return vars;
+    }
+
+    function getNextNodeId(nodeId, port = 'out') {
+      const edge = edges.find(e => e.from === nodeId && e.fromPort === port);
+      return edge ? edge.to : null;
+    }
+
+    function findConvergenceNode(branchStarts) {
+      const visitedSets = branchStarts.map(startId => {
+        const set = new Set();
+        let curr = startId;
+        let guard = 0;
+        while (curr && guard < 40) {
+          set.add(curr);
+          const n = nodes.find(x => x.id === curr);
+          if (!n || n.type === 'decision') break;
+          curr = getNextNodeId(curr, 'out');
+          guard++;
+        }
+        return set;
+      });
+      if (visitedSets.length === 0) return null;
+      for (const id of visitedSets[0]) {
+        if (visitedSets.every(s => s.has(id))) return id;
+      }
+      return null;
+    }
+
+    function generateStatements(startNodeId, stopNodeId, indent, lang, visited = new Set()) {
+      const lines = [];
+      let currId = startNodeId;
+      const pad = '    '.repeat(indent);
+
+      while (currId && currId !== stopNodeId) {
+        if (visited.has(currId)) break;
+        visited.add(currId);
+        const node = nodes.find(n => n.id === currId);
+        if (!node) break;
+
+        if (node.type === 'terminator') {
+          if (node.subtype === 'end') break;
+          currId = getNextNodeId(node.id, 'out');
+        } else if (node.type === 'connector') {
+          currId = getNextNodeId(node.id, 'out');
+        } else if (node.type === 'io') {
+          if (node.subtype === 'input') {
+            const vName = node.varName || 'x';
+            const vType = node.varType || 'int';
+            if (lang === 'python') {
+              lines.push(`${pad}${vName} = ${vType === 'int' ? 'int' : vType === 'float' ? 'float' : ''}${vType === 'string' ? '' : '('}input("Enter ${vName}: ")${vType === 'string' ? '' : ')'}`);
+            } else if (lang === 'c') {
+              lines.push(`${pad}printf("Enter ${vName}: ");`);
+              lines.push(`${pad}scanf("${vType === 'float' ? '%f' : vType === 'string' ? '%99s' : '%d'}", ${vType === 'string' ? vName : '&' + vName});`);
+            } else {
+              lines.push(`${pad}cout << "Enter ${vName}: ";`);
+              lines.push(`${pad}cin >> ${vName};`);
+            }
+          } else {
+            const expr = node.outputExpr || '""';
+            if (lang === 'python') lines.push(`${pad}print(${expr})`);
+            else if (lang === 'c') {
+              if (expr.startsWith('"') && expr.endsWith('"')) lines.push(`${pad}printf("${expr.slice(1, -1)}\\n");`);
+              else lines.push(`${pad}printf("%d\\n", ${expr});`);
+            } else lines.push(`${pad}cout << ${expr} << endl;`);
+          }
+          currId = getNextNodeId(node.id, 'out');
+        } else if (node.type === 'process') {
+          const vName = node.varName || 'x';
+          const expr = node.expr || '0';
+          lines.push(lang === 'python' ? `${pad}${vName} = ${expr}` : `${pad}${vName} = ${expr};`);
+          currId = getNextNodeId(node.id, 'out');
+        } else if (node.type === 'decision') {
+          const cond = node.condition || node.label || 'True';
+          const yesTarget = getNextNodeId(node.id, 'yes');
+          const noTarget = getNextNodeId(node.id, 'no');
+          const elseIfs = Array.isArray(node.elseIfs) ? node.elseIfs : [];
+          const mergeId = findConvergenceNode([yesTarget, ...elseIfs.map(e => e.targetId), noTarget].filter(Boolean)) || stopNodeId;
+
+          if (lang === 'python') {
+            lines.push(`${pad}if ${cond}:`);
+            const yesLines = generateStatements(yesTarget, mergeId, indent + 1, lang, new Set(visited));
+            lines.push(...(yesLines.length ? yesLines : [`${pad}    pass`]));
+          } else {
+            lines.push(`${pad}if (${cond}) {`);
+            lines.push(...generateStatements(yesTarget, mergeId, indent + 1, lang, new Set(visited)));
+            lines.push(`${pad}}`);
+          }
+
+          elseIfs.forEach(ei => {
+            if (lang === 'python') {
+              lines.push(`${pad}elif ${ei.condition}:`);
+              const eiLines = generateStatements(ei.targetId, mergeId, indent + 1, lang, new Set(visited));
+              lines.push(...(eiLines.length ? eiLines : [`${pad}    pass`]));
+            } else {
+              lines.push(`${pad}else if (${ei.condition}) {`);
+              lines.push(...generateStatements(ei.targetId, mergeId, indent + 1, lang, new Set(visited)));
+              lines.push(`${pad}}`);
+            }
+          });
+
+          if (noTarget && noTarget !== mergeId) {
+            if (lang === 'python') {
+              lines.push(`${pad}else:`);
+              const noLines = generateStatements(noTarget, mergeId, indent + 1, lang, new Set(visited));
+              lines.push(...(noLines.length ? noLines : [`${pad}    pass`]));
+            } else {
+              lines.push(`${pad}else {`);
+              lines.push(...generateStatements(noTarget, mergeId, indent + 1, lang, new Set(visited)));
+              lines.push(`${pad}}`);
+            }
+          }
+          currId = mergeId;
+        }
+      }
+      return lines;
+    }
+
+    function generateFullCode(lang) {
+      const startNode = nodes.find(n => n.type === 'terminator' && n.subtype === 'start') || nodes[0];
+      if (!startNode) return '# เพิ่มสัญลักษณ์เริ่มต้น (Start) เพื่อสร้างโค้ด';
+      const vars = collectVariables();
+
+      if (lang === 'python') {
+        const body = generateStatements(startNode.id, null, 0, 'python');
+        return `# Generated by FlowPy Studio (Free Plan)\n` + (body.length ? body.join('\n') : 'pass');
+      }
+      if (lang === 'c') {
+        const decls = [];
+        vars.forEach((type, name) => {
+          if (type === 'float') decls.push(`    float ${name} = 0.0f;`);
+          else if (type === 'string') decls.push(`    char ${name}[100];`);
+          else decls.push(`    int ${name} = 0;`);
+        });
+        return [`// Generated by FlowPy Studio (Free Plan)`, `#include <stdio.h>`, ``, `int main() {`, ...(decls.length ? [...decls, ``] : []), ...generateStatements(startNode.id, null, 1, 'c'), `    return 0;`, `}`].join('\n');
+      }
+      const decls = [];
+      vars.forEach((type, name) => {
+        if (type === 'float') decls.push(`    double ${name} = 0.0;`);
+        else if (type === 'string') decls.push(`    string ${name};`);
+        else decls.push(`    int ${name} = 0;`);
+      });
+      return [`// Generated by FlowPy Studio (Free Plan)`, `#include <iostream>`, `#include <string>`, `using namespace std;`, ``, `int main() {`, ...(decls.length ? [...decls, ``] : []), ...generateStatements(startNode.id, null, 1, 'cpp'), `    return 0;`, `}`].join('\n');
+    }
+
+    function updateGeneratedCode() {
+      codeOutput.textContent = generateFullCode(currentLang);
+    }
+
+    // --- Simulation ---
+    function logConsole(text, cls = '') {
+      const line = document.createElement('div');
+      line.className = 'console-line ' + cls;
+      line.textContent = text;
+      outputConsole.appendChild(line);
+      outputConsole.scrollTop = outputConsole.scrollHeight;
+    }
+
+    function resetSimulationState() {
+      stepCursorNodeId = null;
+      simVariables = {};
+    }
+
+    function evaluateExpression(expr, vars) {
+      try {
+        const keys = Object.keys(vars);
+        const vals = Object.values(vars);
+        return new Function(...keys, `return (${expr});`)(...vals);
+      } catch {
+        return false;
+      }
+    }
+
+    function executeSingleNode(node) {
+      if (!node) return null;
+      if (node.type === 'terminator') {
+        logConsole(node.subtype === 'start' ? `▶ เริ่มต้น (${node.label})` : `■ สิ้นสุด (${node.label})`, 'step-info');
+        return node.subtype === 'start' ? getNextNodeId(node.id, 'out') : null;
+      }
+      if (node.type === 'connector') {
+        logConsole(`● จุดเชื่อมต่อ [${node.label}]`, 'step-info');
+        return getNextNodeId(node.id, 'out');
+      }
+      if (node.type === 'io') {
+        if (node.subtype === 'input') {
+          const vName = node.varName || 'x';
+          const defaultVal = node.sampleValue !== undefined ? node.sampleValue : '0';
+          const userVal = prompt(`ป้อนค่า "${vName}" (${node.varType || 'int'}):`, defaultVal);
+          const raw = userVal !== null ? userVal : defaultVal;
+          simVariables[vName] = (node.varType || 'int') === 'int' ? (parseInt(raw, 10) || 0) : node.varType === 'float' ? (parseFloat(raw) || 0) : raw;
+          logConsole(`> รับค่า ${vName} = ${JSON.stringify(simVariables[vName])}`);
+        } else {
+          const expr = node.outputExpr || '""';
+          const val = evaluateExpression(expr, simVariables);
+          logConsole(`📤 Output: ${val !== undefined ? val : expr}`);
+        }
+        return getNextNodeId(node.id, 'out');
+      }
+      if (node.type === 'process') {
+        const vName = node.varName || 'x';
+        const val = evaluateExpression(node.expr || '0', simVariables);
+        simVariables[vName] = val;
+        logConsole(`⚙ ${vName} = ${JSON.stringify(val)}`);
+        return getNextNodeId(node.id, 'out');
+      }
+      if (node.type === 'decision') {
+        const cond = node.condition || node.label || 'false';
+        if (evaluateExpression(cond, simVariables)) {
+          logConsole(`◆ if (${cond}) -> Yes (ซ้าย)`, 'step-info');
+          return getNextNodeId(node.id, 'yes');
+        }
+        if (Array.isArray(node.elseIfs)) {
+          for (const ei of node.elseIfs) {
+            if (evaluateExpression(ei.condition, simVariables)) {
+              logConsole(`◆ else if (${ei.condition}) -> True (ล่าง)`, 'step-info');
+              return ei.targetId || null;
+            }
+          }
+        }
+        logConsole(`◆ ไปทาง No (ขวา)`, 'step-info');
+        return getNextNodeId(node.id, 'no');
+      }
+      return null;
+    }
+
+    document.getElementById('btn-run').addEventListener('click', () => {
+      outputConsole.innerHTML = '';
+      resetSimulationState();
+      const startNode = nodes.find(n => n.type === 'terminator' && n.subtype === 'start') || nodes[0];
+      if (!startNode) return logConsole('ไม่พบโหนดเริ่มต้น', 'error');
+      let currId = startNode.id;
+      let guard = 0;
+      while (currId && guard < 60) {
+        const n = nodes.find(x => x.id === currId);
+        if (!n) break;
+        currId = executeSingleNode(n);
+        guard++;
+      }
+      stepCursorNodeId = null;
+      syncSelectedVisual();
+    });
+
+    document.getElementById('btn-step').addEventListener('click', () => {
+      if (!stepCursorNodeId) {
+        outputConsole.innerHTML = '';
+        simVariables = {};
+        const startNode = nodes.find(n => n.type === 'terminator' && n.subtype === 'start') || nodes[0];
+        if (!startNode) return logConsole('ไม่พบโหนดเริ่มต้น', 'error');
+        stepCursorNodeId = startNode.id;
+        syncSelectedVisual();
+        return;
+      }
+      const curr = nodes.find(n => n.id === stepCursorNodeId);
+      stepCursorNodeId = curr ? executeSingleNode(curr) : null;
+      syncSelectedVisual();
+    });
+
+    document.getElementById('btn-clear-console').addEventListener('click', () => {
+      outputConsole.innerHTML = '';
+      resetSimulationState();
+      syncSelectedVisual();
+    });
+
+    document.getElementById('btn-export-png').addEventListener('click', () => {
+      if (nodes.length === 0) return;
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      nodes.forEach(n => {
+        const { w, h } = getNodeSize(n);
+        minX = Math.min(minX, n.x - 40);
+        minY = Math.min(minY, n.y - 40);
+        maxX = Math.max(maxX, n.x + w + 60);
+        maxY = Math.max(maxY, n.y + h + 40);
+      });
+      const width = Math.max(400, maxX - minX);
+      const height = Math.max(300, maxY - minY);
+      const canvas = document.createElement('canvas');
+      canvas.width = width * 2;
+      canvas.height = height * 2;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(2, 2);
+      ctx.fillStyle = '#0b0f19';
+      ctx.fillRect(0, 0, width, height);
+
+      edges.forEach(edge => {
+        const fn = nodes.find(n => n.id === edge.from);
+        const tn = nodes.find(n => n.id === edge.to);
+        if (!fn || !tn) return;
+        const p1 = getPortCoords(fn, edge.fromPort);
+        const p2 = getPortCoords(tn, 'in');
+        ctx.strokeStyle = edge.fromPort === 'yes' ? '#10b981' : edge.fromPort === 'no' ? '#ef4444' : '#94a3b8';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(p1.x - minX, p1.y - minY);
+        ctx.bezierCurveTo(p1.x - minX, p1.y - minY + 55, p2.x - minX, p2.y - minY - 55, p2.x - minX, p2.y - minY);
+        ctx.stroke();
+      });
+
+      ctx.font = '600 13px Kanit, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      nodes.forEach(n => {
+        const { w, h } = getNodeSize(n);
+        const x = n.x - minX, y = n.y - minY;
+        ctx.beginPath();
+        if (n.type === 'terminator') {
+          ctx.fillStyle = '#fde047'; ctx.roundRect(x, y, w, h, h / 2); ctx.fill(); ctx.fillStyle = '#1e1b08';
+        } else if (n.type === 'process') {
+          ctx.fillStyle = '#7dd3fc'; ctx.roundRect(x, y, w, h, 6); ctx.fill(); ctx.fillStyle = '#082f49';
+        } else if (n.type === 'io') {
+          ctx.fillStyle = '#f5d0fe'; ctx.moveTo(x + 22, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w - 22, y + h); ctx.lineTo(x, y + h); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#3b0764';
+        } else if (n.type === 'decision') {
+          ctx.fillStyle = '#c4b5fd'; ctx.moveTo(x + w / 2, y); ctx.lineTo(x + w, y + h / 2); ctx.lineTo(x + w / 2, y + h); ctx.lineTo(x, y + h / 2); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#1e1b4b';
+        } else {
+          ctx.fillStyle = '#f43f5e'; ctx.arc(x + w / 2, y + h / 2, w / 2, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#ffffff';
+        }
+        ctx.fillText(n.label, x + w / 2, y + h / 2);
+      });
+
+      const link = document.createElement('a');
+      link.download = 'flowchart-flowpy.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    document.querySelectorAll('.lang-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.lang-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentLang = tab.dataset.lang;
+        updateGeneratedCode();
+      });
+    });
+
+    document.getElementById('btn-copy-code').addEventListener('click', () => {
+      navigator.clipboard.writeText(codeOutput.textContent);
+      const btn = document.getElementById('btn-copy-code');
+      btn.textContent = 'คัดลอกแล้ว!';
+      setTimeout(() => (btn.textContent = 'คัดลอก'), 1400);
+    });
+
+    document.getElementById('btn-download-code').addEventListener('click', () => {
+      const extMap = { python: 'main.py', c: 'main.c', cpp: 'main.cpp' };
+      const blob = new Blob([codeOutput.textContent], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = extMap[currentLang] || 'main.py';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('btn-clear').addEventListener('click', () => { nodes = []; edges = []; resetSimulationState(); renderAll(); });
+    document.getElementById('btn-reset-preset').addEventListener('click', loadDefaultPreset);
+    document.getElementById('btn-toggle-left').addEventListener('click', () => document.getElementById('sidebar-left').classList.toggle('collapsed'));
+    document.getElementById('btn-toggle-right').addEventListener('click', () => document.getElementById('sidebar-right').classList.toggle('collapsed'));
+    document.getElementById('btn-theme').addEventListener('click', (e) => {
+      document.body.classList.toggle('light-theme');
+      e.target.textContent = document.body.classList.contains('light-theme') ? '🌙' : '☀️';
+    });
+
+    const businessModal = document.getElementById('business-modal');
+    document.getElementById('btn-business').addEventListener('click', () => businessModal.classList.add('open'));
+    document.getElementById('btn-close-business').addEventListener('click', () => businessModal.classList.remove('open'));
+    document.getElementById('btn-ok-business').addEventListener('click', () => businessModal.classList.remove('open'));
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/"/g, '&quot;');
+    }
+
+    loadDefaultPreset();
+  </script>
+</body>
+</html>
