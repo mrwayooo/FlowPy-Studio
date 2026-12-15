@@ -303,8 +303,8 @@
       position: absolute;
       top: 0;
       left: 0;
-      width: 6000px;
-      height: 6000px;
+      width: 8000px;
+      height: 8000px;
       transform-origin: 0 0;
     }
 
@@ -312,8 +312,8 @@
       position: absolute;
       top: 0;
       left: 0;
-      width: 6000px;
-      height: 6000px;
+      width: 8000px;
+      height: 8000px;
       pointer-events: none;
       overflow: visible;
     }
@@ -327,8 +327,8 @@
       position: absolute;
       top: 0;
       left: 0;
-      width: 6000px;
-      height: 6000px;
+      width: 8000px;
+      height: 8000px;
     }
 
     .flow-node {
@@ -359,7 +359,7 @@
     .node-label {
       position: relative;
       z-index: 2;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       text-align: center;
       padding: 8px 28px;
@@ -372,8 +372,8 @@
     .flow-node[data-type="terminator"] .node-label { color: #1e1b08; }
     .flow-node[data-type="process"] .node-label { color: #082f49; }
     .flow-node[data-type="io"] .node-label { color: #3b0764; padding: 8px 34px; }
-    .flow-node[data-type="decision"] .node-label { color: #1e1b4b; padding: 10px 44px; font-size: 12px; }
-    .flow-node[data-type="connector"] .node-label { color: #ffffff; padding: 0; font-size: 14px; }
+    .flow-node[data-type="decision"] .node-label { color: #1e1b4b; padding: 10px 44px; font-size: 11.5px; }
+    .flow-node[data-type="connector"] .node-label { color: #ffffff; padding: 0; font-size: 13px; }
 
     .port {
       position: absolute;
@@ -471,7 +471,7 @@
     }
 
     .sidebar-right {
-      width: 420px;
+      width: 430px;
       background: var(--bg-panel);
       border-left: 1px solid var(--border);
       display: flex;
@@ -482,7 +482,7 @@
     }
 
     .sidebar-right.collapsed {
-      margin-right: -420px;
+      margin-right: -430px;
     }
 
     .code-header {
@@ -541,8 +541,8 @@
       background: var(--code-bg);
       padding: 14px;
       font-family: 'Fira Code', monospace;
-      font-size: 12.5px;
-      line-height: 1.6;
+      font-size: 12px;
+      line-height: 1.55;
       color: #e2e8f0;
       user-select: text;
       tab-size: 4;
@@ -553,7 +553,7 @@
     }
 
     .output-panel {
-      height: 195px;
+      height: 185px;
       border-top: 1px solid var(--border);
       background: var(--bg-panel);
       display: flex;
@@ -819,14 +819,14 @@
       </div>
 
       <button class="btn" id="btn-reset-preset" style="margin-top:4px; justify-content:center;">
-        ↺ โหลดตัวอย่างผังงาน
+        ↺ โหลดตัวอย่างคะแนน
       </button>
 
       <div class="hint-box">
         <strong>วิธีใช้งาน 2 ทิศทาง:</strong><br />
-        • <strong>ผังงาน ➔ โค้ด:</strong> วาด/ลากเส้น หรือ <strong>Double-Click</strong> ที่กล่องเพื่อปรับตัวแปรและ <code>else if</code><br />
-        • <strong>โค้ด ➔ ผังงาน:</strong> พิมพ์โค้ด Python / C / C++ ด้านขวา แล้วกด <strong>⚡ แปลงโค้ดเป็นผังงาน</strong><br />
-        • <strong>Decision:</strong> ซ้าย = <code>Yes</code>, ล่าง = <code>else if</code>, ขวา = <code>No</code>
+        • พิมพ์/วางโค้ดด้านขวา แล้วกด <strong>⚡ แปลงโค้ดเป็นผังงาน</strong><br />
+        • รองรับ <code>while True:</code>, <code>break</code>, <code>if / elif / else</code>, <code>input()</code>, <code>print()</code><br />
+        • <strong>Double-Click</strong> ที่กล่องเพื่อแก้ไข
       </div>
     </aside>
 
@@ -889,7 +889,7 @@
           <button class="btn" id="btn-clear-console" style="padding:2px 8px; font-size:11px;">ล้างผล</button>
         </div>
         <div class="output-console" id="output-console">
-          <div class="console-line step-info">พร้อมจำลองการทำงาน กด "▶ จำลองรัน" หรือ "⏭ ทีละสเต็ป"</div>
+          <div class="console-line step-info">พร้อมแปลงโค้ดหรือจำลองการทำงาน</div>
         </div>
       </div>
     </aside>
@@ -939,12 +939,36 @@
   </div>
 
   <script>
+    const NURSE_BOT_PYTHON = `print("สวัสดีค่ะ พยาบาลยินดีให้บริการ วันนี้มีอะไรให้ช่วยไหมคะ? (พิมพ์ 'ออก' เพื่อจบการสนทนา)")
+
+while True:
+    answer = input("ผู้ป่วย: ")
+
+    if answer in ["ออก", "exit"]:
+        print("พยาบาล: ขอบคุณที่ใช้บริการค่ะ ขอให้สุขภาพแข็งแรงนะคะ")
+        break
+
+    if "นัด" in answer or "หมอ" in answer or "ตรวจ" in answer:
+        print("พยาบาล: รับทราบค่ะ ต้องการนัดตรวจแผนกไหน และวันเวลาใดคะ?")
+
+    elif "ปวด" in answer or "ไข้" in answer or "ยา" in answer:
+        print("พยาบาล: เบื้องต้นแนะนำให้พักผ่อนและดื่มน้ำมากๆ หากอาการไม่ดีขึ้นแจ้งพยาบาลได้เลยนะคะ")
+
+    elif "สิทธิ" in answer or "จ่าย" in answer or "เงิน" in answer:
+        print("พยาบาล: สามารถติดต่อยื่นบัตรประชาชนตรวจสอบสิทธิได้ที่เคาน์เตอร์การเงินชั้น 1 ค่ะ")
+
+    elif "สวัสดี" in answer or "ขอบคุณ" in answer:
+        print("พยาบาล: สวัสดีค่ะ แผนกพยาบาลยินดีให้บริการ มีอะไรให้ช่วยดูแลไหมคะ?")
+
+    else:
+        print("พยาบาล: ขอภัยค่ะ พยาบาลไม่เข้าใจคำถาม ลองพิมพ์ใหม่ เช่น ขอนัดหมอ หรือ สอบถามสิทธิ ค่ะ")`;
+
     const BASE_DIMENSIONS = {
       terminator: { w: 164, h: 52 },
       process: { w: 196, h: 60 },
       io: { w: 220, h: 62 },
       decision: { w: 190, h: 112 },
-      connector: { w: 48, h: 48 }
+      connector: { w: 46, h: 46 }
     };
 
     let nodes = [];
@@ -978,27 +1002,25 @@
     const outputConsole = document.getElementById('output-console');
     const zoomLabel = document.getElementById('zoom-label');
 
-    // Dynamically size nodes so long Thai text fits cleanly inside shapes
     function getNodeSize(node) {
       const base = BASE_DIMENSIONS[node.type] || { w: 180, h: 58 };
       if (node.type === 'connector') return { w: base.w, h: base.h };
 
-      const text = String(node.label || '');
-      const charCount = text.length;
+      const len = String(node.label || '').length;
 
       if (node.type === 'decision') {
-        const w = Math.max(base.w, Math.min(340, 120 + charCount * 5.2));
-        const h = Math.max(base.h, Math.min(165, 86 + Math.floor(charCount / 22) * 18));
+        const w = Math.max(base.w, Math.min(340, 125 + len * 4.5));
+        const h = Math.max(base.h, Math.min(165, 92 + Math.floor(len / 24) * 18));
         return { w: Math.round(w), h: Math.round(h) };
       }
 
       if (node.type === 'io') {
-        const w = Math.max(base.w, Math.min(460, 120 + charCount * 6.8));
-        const h = Math.max(base.h, 58 + (w > 340 ? 14 : 0));
+        const w = Math.max(base.w, Math.min(480, 125 + len * 6.5));
+        const h = Math.max(base.h, 58 + (w > 360 ? 14 : 0));
         return { w: Math.round(w), h: Math.round(h) };
       }
 
-      const w = Math.max(base.w, Math.min(420, 110 + charCount * 6.5));
+      const w = Math.max(base.w, Math.min(420, 115 + len * 6.2));
       return { w: Math.round(w), h: base.h };
     }
 
@@ -1052,9 +1074,7 @@
 
     function getPortCoords(node, portType) {
       const { w, h } = getNodeSize(node);
-      if (portType === 'in') {
-        return { x: node.x + w / 2, y: node.y };
-      }
+      if (portType === 'in') return { x: node.x + w / 2, y: node.y };
       if (node.type === 'decision') {
         if (portType === 'yes') return { x: node.x, y: node.y + h / 2 };
         if (portType === 'no') return { x: node.x + w, y: node.y + h / 2 };
@@ -1138,10 +1158,8 @@
         `;
 
         el.addEventListener('mousedown', (e) => {
-          if (e.button !== 0) return;
-          if (e.target.classList.contains('port')) return;
+          if (e.button !== 0 || e.target.classList.contains('port')) return;
           e.stopPropagation();
-
           selectedNodeId = node.id;
           syncSelectedVisual();
 
@@ -1186,15 +1204,8 @@
             e.stopPropagation();
             if (!connectingFrom) return;
             if (connectingFrom.nodeId !== node.id) {
-              edges = edges.filter(
-                edge => !(edge.from === connectingFrom.nodeId && edge.fromPort === connectingFrom.portType)
-              );
-              edges.push({
-                id: 'e_' + Date.now(),
-                from: connectingFrom.nodeId,
-                fromPort: connectingFrom.portType,
-                to: node.id
-              });
+              edges = edges.filter(edge => !(edge.from === connectingFrom.nodeId && edge.fromPort === connectingFrom.portType));
+              edges.push({ id: 'e_' + Date.now(), from: connectingFrom.nodeId, fromPort: connectingFrom.portType, to: node.id });
               renderEdges();
               updateGeneratedCode();
             }
@@ -1242,7 +1253,7 @@
                 from: n.id,
                 fromPort: 'elseif',
                 to: ei.targetId,
-                label: `else if (${ei.condition})`,
+                label: `elif (${ei.condition})`,
                 isElseIf: true,
                 elseIfIndex: idx
               });
@@ -1293,7 +1304,7 @@
           text.setAttribute('x', midX);
           text.setAttribute('y', midY);
           text.setAttribute('fill', '#a5b4fc');
-          text.setAttribute('font-size', '11');
+          text.setAttribute('font-size', '10.5');
           text.setAttribute('font-family', 'Fira Code, monospace');
           text.setAttribute('text-anchor', 'start');
           text.textContent = edge.label;
@@ -1330,7 +1341,7 @@
     }
 
     // =========================================================================
-    // IMPROVED CODE TO FLOWCHART PARSER (while True, break, if/elif/else)
+    // STABLE CODE TO FLOWCHART PARSER (while True, break, if/elif/else)
     // =========================================================================
     function parseCodeToFlowchart(rawCode, lang) {
       const cleanedLines = rawCode
@@ -1343,7 +1354,7 @@
       }
 
       const ast = lang === 'python' ? parsePythonLines(cleanedLines) : parseCLikeLines(cleanedLines);
-      if (ast.length === 0) {
+      if (!ast || ast.length === 0) {
         throw new Error('ไม่พบคำสั่งที่แปลงเป็นผังงานได้');
       }
 
@@ -1351,7 +1362,6 @@
     }
 
     function parsePythonLines(lines) {
-      // Detect indent unit
       let indentUnit = 4;
       for (const l of lines) {
         const sp = l.match(/^\s*/)[0].length;
@@ -1499,17 +1509,13 @@
     function classifyStatement(stmt) {
       const pyInput = stmt.match(/^([a-zA-Z_]\w*)\s*=\s*(?:(int|float)\s*\(\s*)?input\s*\((.*)\)\s*\)?$/);
       if (pyInput) {
-        const varName = pyInput[1];
-        const varType = pyInput[2] || 'string';
-        return { kind: 'input', varName, varType, label: `รับค่า ${varName}` };
+        return { kind: 'input', varName: pyInput[1], varType: pyInput[2] || 'string', label: `รับค่า ${pyInput[1]}` };
       }
 
       const cScanf = stmt.match(/^scanf\s*\(\s*"([^"]+)"\s*,\s*&?([a-zA-Z_]\w*)\s*\)$/);
       if (cScanf) {
-        const fmt = cScanf[1];
-        const varName = cScanf[2];
-        const varType = fmt.includes('f') ? 'float' : fmt.includes('s') ? 'string' : 'int';
-        return { kind: 'input', varName, varType, label: `รับค่า ${varName}` };
+        const varType = cScanf[1].includes('f') ? 'float' : cScanf[1].includes('s') ? 'string' : 'int';
+        return { kind: 'input', varName: cScanf[2], varType, label: `รับค่า ${cScanf[2]}` };
       }
 
       const cppCin = stmt.match(/^cin\s*>>\s*([a-zA-Z_]\w*)$/);
@@ -1550,16 +1556,12 @@
       const typedAssign = stmt.match(/^(int|float|double|string)\s+([a-zA-Z_]\w*)\s*=\s*(.+)$/);
       if (typedAssign) {
         const varType = typedAssign[1] === 'double' ? 'float' : typedAssign[1];
-        const varName = typedAssign[2];
-        const expr = typedAssign[3].trim();
-        return { kind: 'process', varName, varType, expr, label: `${varName} = ${expr}` };
+        return { kind: 'process', varName: typedAssign[2], varType, expr: typedAssign[3].trim(), label: `${typedAssign[2]} = ${typedAssign[3].trim()}` };
       }
 
       const assign = stmt.match(/^([a-zA-Z_]\w*)\s*=\s*(.+)$/);
       if (assign) {
-        const varName = assign[1];
-        const expr = assign[2].trim();
-        return { kind: 'process', varName, varType: 'int', expr, label: `${varName} = ${expr}` };
+        return { kind: 'process', varName: assign[1], varType: 'int', expr: assign[2].trim(), label: `${assign[1]} = ${assign[2].trim()}` };
       }
 
       return null;
@@ -1578,7 +1580,7 @@
         type: 'terminator',
         subtype: 'start',
         label: 'เริ่มต้น',
-        x: 420,
+        x: 680,
         y: 28
       });
 
@@ -1601,7 +1603,7 @@
 
           if (stmt.kind === 'while_loop') {
             const loopConnId = nextId('loop');
-            const connW = NODE_DIMENSIONS.connector.w;
+            const connW = BASE_DIMENSIONS.connector.w;
             newNodes.push({
               id: loopConnId,
               type: 'connector',
@@ -1615,24 +1617,22 @@
               newEdges.push({ id: nextId('e'), from: prevOut.nodeId, fromPort: prevOut.port, to: loopConnId });
             }
 
-            const bodyRes = buildSequence(stmt.bodyStmts || [], centerX, currY + 92, loopConnId);
+            const bodyRes = buildSequence(stmt.bodyStmts || [], centerX, currY + 96, loopConnId);
             if (bodyRes.firstNodeId) {
               newEdges.push({ id: nextId('e'), from: loopConnId, fromPort: 'out', to: bodyRes.firstNodeId });
             }
-            // Loop back to loopConnId if body flows naturally without break
             if (bodyRes.lastOut) {
               newEdges.push({ id: nextId('e'), from: bodyRes.lastOut.nodeId, fromPort: bodyRes.lastOut.port, to: loopConnId });
             }
 
             prevOut = { nodeId: loopConnId, port: 'out' };
-            currY = bodyRes.endY + 20;
+            currY = bodyRes.endY + 24;
             continue;
           }
 
           if (stmt.kind === 'input' || stmt.kind === 'output') {
             const id = nextId('io');
-            const tempNode = { type: 'io', label: stmt.label };
-            const { w, h } = getNodeSize(tempNode);
+            const { w, h } = getNodeSize({ type: 'io', label: stmt.label });
             newNodes.push({
               id,
               type: 'io',
@@ -1651,11 +1651,10 @@
               newEdges.push({ id: nextId('e'), from: prevOut.nodeId, fromPort: prevOut.port, to: id });
             }
             prevOut = { nodeId: id, port: 'out' };
-            currY += h + 42;
+            currY += h + 44;
           } else if (stmt.kind === 'process') {
             const id = nextId('proc');
-            const tempNode = { type: 'process', label: stmt.label };
-            const { w, h } = getNodeSize(tempNode);
+            const { w, h } = getNodeSize({ type: 'process', label: stmt.label });
             newNodes.push({
               id,
               type: 'process',
@@ -1672,7 +1671,7 @@
               newEdges.push({ id: nextId('e'), from: prevOut.nodeId, fromPort: prevOut.port, to: id });
             }
             prevOut = { nodeId: id, port: 'out' };
-            currY += h + 40;
+            currY += h + 42;
           } else if (stmt.kind === 'decision') {
             const decId = nextId('dec');
             const decSize = getNodeSize({ type: 'decision', label: stmt.condition });
@@ -1693,22 +1692,20 @@
               newEdges.push({ id: nextId('e'), from: prevOut.nodeId, fromPort: prevOut.port, to: decId });
             }
 
-            const branchStartY = currY + decSize.h + 58;
-            const hasElseIf = stmt.elseIfs && stmt.elseIfs.length > 0;
-            const spacing = 265;
+            const branchStartY = currY + decSize.h + 64;
+            const elseIfCount = stmt.elseIfs ? stmt.elseIfs.length : 0;
+            const spacing = 360;
 
-            // Left branch (Yes)
             const leftX = centerX - spacing;
             const yesChain = buildSequence(stmt.yesStmts || [], leftX, branchStartY, loopEntryNodeId);
             if (yesChain.firstNodeId) {
               newEdges.push({ id: nextId('e'), from: decId, fromPort: 'yes', to: yesChain.firstNodeId });
             }
 
-            // Middle branch(es) (else if)
             const elseIfTails = [];
-            if (hasElseIf) {
+            if (elseIfCount > 0) {
               stmt.elseIfs.forEach((ei, idx) => {
-                const midX = centerX + idx * 245;
+                const midX = centerX + idx * 330;
                 const eiChain = buildSequence(ei.stmts || [], midX, branchStartY, loopEntryNodeId);
                 if (eiChain.firstNodeId) {
                   decNode.elseIfs.push({
@@ -1721,28 +1718,27 @@
               });
             }
 
-            // Right branch (No / else)
-            const rightX = centerX + (hasElseIf ? stmt.elseIfs.length * 245 : spacing);
+            const rightX = centerX + (elseIfCount > 0 ? elseIfCount * 330 : spacing);
             const noChain = buildSequence(stmt.noStmts || [], rightX, branchStartY, loopEntryNodeId);
             if (noChain.firstNodeId) {
               newEdges.push({ id: nextId('e'), from: decId, fromPort: 'no', to: noChain.firstNodeId });
             }
 
             const maxBranchY = Math.max(
-              branchStartY + 75,
+              branchStartY + 80,
               yesChain.endY,
               noChain.endY,
-              ...elseIfTails.map(() => branchStartY + 100)
+              ...elseIfTails.map(() => branchStartY + 110)
             );
 
             const connId = nextId('conn');
-            const connW = NODE_DIMENSIONS.connector.w;
+            const connW = BASE_DIMENSIONS.connector.w;
             newNodes.push({
               id: connId,
               type: 'connector',
               label: String(connectorCounter++),
               x: Math.round(centerX - connW / 2),
-              y: maxBranchY + 14
+              y: maxBranchY + 16
             });
 
             if (yesChain.lastOut) {
@@ -1761,33 +1757,32 @@
               newEdges.push({ id: nextId('e'), from: decId, fromPort: 'no', to: connId });
             }
 
-            // If inside a loop, continue looping back to loopEntryNodeId
             if (loopEntryNodeId) {
               newEdges.push({ id: nextId('e'), from: connId, fromPort: 'out', to: loopEntryNodeId });
               prevOut = null;
             } else {
               prevOut = { nodeId: connId, port: 'out' };
             }
-            currY = maxBranchY + 90;
+            currY = maxBranchY + 94;
           }
         }
 
         return { firstNodeId, lastOut: prevOut, endY: currY };
       }
 
-      const mainChain = buildSequence(ast, 502, 114, null);
+      const mainChain = buildSequence(ast, 762, 114, null);
 
       if (mainChain.firstNodeId) {
         newEdges.push({ id: nextId('e'), from: startId, fromPort: 'out', to: mainChain.firstNodeId });
       }
 
-      const finalEndY = Math.max(mainChain.endY + 16, 260);
+      const finalEndY = Math.max(mainChain.endY + 18, 260);
       newNodes.push({
         id: endId,
         type: 'terminator',
         subtype: 'end',
         label: 'สิ้นสุด',
-        x: 420,
+        x: 680,
         y: finalEndY
       });
 
@@ -1966,27 +1961,16 @@
               <select class="ei-target">${targetOptionsHtml(item.targetId)}</select>
               <button type="button" class="btn btn-danger" style="padding:5px 8px;">✕</button>
             `;
-            row.querySelector('.ei-cond').addEventListener('input', (e) => {
-              elseIfs[index].condition = e.target.value;
-            });
-            row.querySelector('.ei-target').addEventListener('change', (e) => {
-              elseIfs[index].targetId = e.target.value;
-            });
-            row.querySelector('button').addEventListener('click', () => {
-              elseIfs.splice(index, 1);
-              renderElseIfList();
-            });
+            row.querySelector('.ei-cond').addEventListener('input', (e) => { elseIfs[index].condition = e.target.value; });
+            row.querySelector('.ei-target').addEventListener('change', (e) => { elseIfs[index].targetId = e.target.value; });
+            row.querySelector('button').addEventListener('click', () => { elseIfs.splice(index, 1); renderElseIfList(); });
             listEl.appendChild(row);
           });
         };
 
         renderElseIfList();
         document.getElementById('btn-add-elseif').addEventListener('click', () => {
-          elseIfs.push({
-            id: 'ei_' + Date.now(),
-            condition: 'score >= 50',
-            targetId: otherNodes[0] ? otherNodes[0].id : ''
-          });
+          elseIfs.push({ id: 'ei_' + Date.now(), condition: 'score >= 50', targetId: otherNodes[0] ? otherNodes[0].id : '' });
           renderElseIfList();
         });
 
@@ -2532,7 +2516,7 @@
       URL.revokeObjectURL(url);
     });
 
-    document.getElementById('btn-clear').addEventListener('click', () => { nodes = []; edges = []; resetSimulationState(); renderAll(); });
+    document.getElementById('btn-clear').addEventListener('click', () => { nodes = []; edges = []; resetSimulationState(); renderAll(true); });
     document.getElementById('btn-reset-preset').addEventListener('click', loadDefaultPreset);
     document.getElementById('btn-toggle-left').addEventListener('click', () => document.getElementById('sidebar-left').classList.toggle('collapsed'));
     document.getElementById('btn-toggle-right').addEventListener('click', () => document.getElementById('sidebar-right').classList.toggle('collapsed'));
@@ -2554,7 +2538,13 @@
       return String(str || '').replace(/"/g, '&quot;');
     }
 
-    loadDefaultPreset();
+    // Load nurse chatbot code into editor initially and parse it cleanly
+    codeEditor.value = NURSE_BOT_PYTHON;
+    try {
+      parseCodeToFlowchart(NURSE_BOT_PYTHON, 'python');
+    } catch {
+      loadDefaultPreset();
+    }
   </script>
 </body>
 </html>
