@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FlowPy Studio - Flowchart to Python, C &amp; C++</title>
+  <title>FlowPy Studio - Two-Way Flowchart &amp; Python / C / C++</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -192,6 +192,13 @@
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
+    }
+
+    .btn-convert {
+      background: linear-gradient(135deg, #8b5cf6, #6366f1);
+      border-color: #7c3aed;
+      color: #ffffff;
+      font-weight: 600;
     }
 
     .workspace {
@@ -398,7 +405,6 @@
       border-color: #94a3b8;
     }
 
-    /* Yes = Left vertex of Decision */
     .port-yes {
       top: 50%;
       left: 0;
@@ -406,7 +412,6 @@
       background: #10b981;
     }
 
-    /* No = Right vertex of Decision */
     .port-no {
       top: 50%;
       right: 0;
@@ -414,7 +419,6 @@
       background: #ef4444;
     }
 
-    /* Else-If = Bottom vertex of Decision */
     .port-elseif {
       bottom: 0;
       left: 50%;
@@ -443,12 +447,6 @@
       color: #ef4444;
     }
 
-    .port-tag-elseif {
-      bottom: -22px;
-      left: calc(50% + 12px);
-      color: #a5b4fc;
-    }
-
     .canvas-controls {
       position: absolute;
       bottom: 16px;
@@ -472,8 +470,9 @@
       color: var(--text-muted);
     }
 
+    /* Right Code & Output Panel */
     .sidebar-right {
-      width: 380px;
+      width: 410px;
       background: var(--bg-panel);
       border-left: 1px solid var(--border);
       display: flex;
@@ -484,7 +483,7 @@
     }
 
     .sidebar-right.collapsed {
-      margin-right: -380px;
+      margin-right: -410px;
     }
 
     .code-header {
@@ -494,6 +493,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+    }
+
+    .code-subbar {
+      padding: 7px 12px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
     }
 
     .lang-tabs {
@@ -522,25 +533,28 @@
       color: #ffffff;
     }
 
-    .code-body {
+    .code-editor {
       flex: 1;
+      width: 100%;
+      border: none;
+      outline: none;
+      resize: none;
       background: var(--code-bg);
       padding: 14px;
-      overflow: auto;
       font-family: 'Fira Code', monospace;
       font-size: 12.5px;
       line-height: 1.6;
       color: #e2e8f0;
-      white-space: pre;
       user-select: text;
+      tab-size: 4;
     }
 
-    body.light-theme .code-body {
+    body.light-theme .code-editor {
       color: #0f172a;
     }
 
     .output-panel {
-      height: 215px;
+      height: 200px;
       border-top: 1px solid var(--border);
       background: var(--bg-panel);
       display: flex;
@@ -579,6 +593,7 @@
     body.light-theme .console-line.step-info { color: #1d4ed8; }
     .console-line.error { color: #f87171; }
 
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -723,7 +738,7 @@
       <div class="brand-icon">FP</div>
       <div class="brand-text">
         <h1>FlowPy Studio</h1>
-        <p>วาดผังงานสัญลักษณ์มาตรฐาน &amp; แปลงเป็น Python / C / C++</p>
+        <p>แปลงไป-กลับได้ทั้ง ผังงาน ⇄ โค้ด Python / C / C++</p>
       </div>
     </div>
 
@@ -810,11 +825,10 @@
       </button>
 
       <div class="hint-box">
-        <strong>วิธีใช้งาน:</strong><br />
-        • <strong>Double-Click ที่สัญลักษณ์</strong> เพื่อแก้ไขตัวแปร เงื่อนไข และเพิ่ม <code>else if</code><br />
-        • <strong>Decision:</strong> ซ้าย = <code>ใช่ (Yes)</code>, ล่าง = <code>else if</code>, ขวา = <code>ไม่ (No)</code><br />
-        • <strong>คลิกซ้ายค้าง (M1)</strong> บนพื้นที่ว่างเพื่อเลื่อนกระดาน<br />
-        • <strong>คลิกที่เส้นลูกศร</strong> เพื่อลบเส้นเชื่อม
+        <strong>วิธีใช้งาน 2 ทิศทาง:</strong><br />
+        • <strong>ผังงาน ➔ โค้ด:</strong> วาด/ลากเส้น หรือ <strong>Double-Click</strong> ที่กล่องเพื่อปรับตัวแปรและ <code>else if</code><br />
+        • <strong>โค้ด ➔ ผังงาน:</strong> พิมพ์โค้ด Python / C / C++ ด้านขวา แล้วกด <strong>⚡ แปลงโค้ดเป็นผังงาน</strong><br />
+        • <strong>Decision:</strong> ซ้าย = <code>Yes</code>, ล่าง = <code>else if</code>, ขวา = <code>No</code>
       </div>
     </aside>
 
@@ -862,7 +876,14 @@
         </div>
       </div>
 
-      <div class="code-body" id="code-output"></div>
+      <div class="code-subbar">
+        <span>พิมพ์หรือแก้โค้ดด้านล่างได้โดยตรง</span>
+        <button class="btn btn-convert" id="btn-code-to-flow" style="padding:4px 10px; font-size:12px;">
+          ⚡ แปลงโค้ดเป็นผังงาน
+        </button>
+      </div>
+
+      <textarea class="code-editor" id="code-editor" spellcheck="false"></textarea>
 
       <div class="output-panel">
         <div class="output-header">
@@ -955,7 +976,7 @@
     const nodesLayer = document.getElementById('nodes-layer');
     const edgesGroup = document.getElementById('edges-group');
     const tempEdge = document.getElementById('temp-edge');
-    const codeOutput = document.getElementById('code-output');
+    const codeEditor = document.getElementById('code-editor');
     const outputConsole = document.getElementById('output-console');
     const zoomLabel = document.getElementById('zoom-label');
 
@@ -1011,23 +1032,15 @@
       return NODE_DIMENSIONS[node.type] || { w: 160, h: 56 };
     }
 
-    // Exact port coordinates:
-    // Decision: yes = LEFT vertex, elseif = BOTTOM vertex, no = RIGHT vertex
     function getPortCoords(node, portType) {
       const { w, h } = getNodeSize(node);
       if (portType === 'in') {
         return { x: node.x + w / 2, y: node.y };
       }
       if (node.type === 'decision') {
-        if (portType === 'yes') {
-          return { x: node.x, y: node.y + h / 2 };
-        }
-        if (portType === 'no') {
-          return { x: node.x + w, y: node.y + h / 2 };
-        }
-        if (portType === 'elseif') {
-          return { x: node.x + w / 2, y: node.y + h };
-        }
+        if (portType === 'yes') return { x: node.x, y: node.y + h / 2 };
+        if (portType === 'no') return { x: node.x + w, y: node.y + h / 2 };
+        if (portType === 'elseif') return { x: node.x + w / 2, y: node.y + h };
       }
       return { x: node.x + w / 2, y: node.y + h };
     }
@@ -1092,7 +1105,7 @@
           portsHtml += `
             <div class="port port-yes" data-port="yes" title="ลากเส้นทาง ใช่ (Yes) ด้านซ้าย"></div>
             <span class="port-tag port-tag-yes">ใช่ (Yes)</span>
-            <div class="port port-elseif" data-port="elseif" title="จุดออกของ else if ด้านล่าง (ดับเบิลคลิกเพื่อตั้งค่า)"></div>
+            <div class="port port-elseif" data-port="elseif" title="จุดออกของ else if ด้านล่าง"></div>
             <div class="port port-no" data-port="no" title="ลากเส้นทาง ไม่ (No) ด้านขวา"></div>
             <span class="port-tag port-tag-no">ไม่ (No)</span>
           `;
@@ -1185,15 +1198,12 @@
       let cp2 = { x: p2.x, y: p2.y - offset };
 
       if (fromPort === 'yes') {
-        // Exits LEFT vertex of Decision
         cp1 = { x: p1.x - offset, y: p1.y };
         cp2 = { x: p2.x, y: p2.y - offset };
       } else if (fromPort === 'no') {
-        // Exits RIGHT vertex of Decision
         cp1 = { x: p1.x + offset, y: p1.y };
         cp2 = { x: p2.x, y: p2.y - offset };
       } else if (fromPort === 'elseif') {
-        // Exits BOTTOM vertex of Decision
         cp1 = { x: p1.x, y: p1.y + offset };
         cp2 = { x: p2.x, y: p2.y - offset };
       }
@@ -1292,12 +1302,484 @@
       });
     }
 
-    function renderAll() {
+    function renderAll(skipCodeSync = false) {
       updateViewportTransform();
       renderNodes();
       renderEdges();
-      updateGeneratedCode();
+      if (!skipCodeSync) {
+        updateGeneratedCode();
+      }
     }
+
+    // =========================================================================
+    // CODE TO FLOWCHART PARSER (Python, C, C++)
+    // =========================================================================
+    function parseCodeToFlowchart(rawCode, lang) {
+      const cleanedLines = rawCode
+        .split('\n')
+        .map(line => {
+          // Strip single-line comments
+          if (lang === 'python') {
+            return line.replace(/#.*$/, '');
+          } else {
+            return line.replace(/\/\/.*$/, '');
+          }
+        })
+        .filter(line => line.trim().length > 0);
+
+      if (cleanedLines.length === 0) {
+        throw new Error('กรุณาพิมพ์โค้ดก่อนกดแปลงเป็นผังงาน');
+      }
+
+      // Build AST depending on language
+      let ast = [];
+      if (lang === 'python') {
+        ast = parsePythonLines(cleanedLines);
+      } else {
+        ast = parseCLikeLines(cleanedLines);
+      }
+
+      if (ast.length === 0) {
+        throw new Error('ไม่พบคำสั่งที่แปลงเป็นผังงานได้ ลองตรวจสอบโครงสร้างโค้ดอีกครั้ง');
+      }
+
+      // Convert AST into flowchart nodes & edges with automatic layout
+      buildFlowchartFromAST(ast);
+    }
+
+    // Parse Python indentation-based blocks
+    function parsePythonLines(lines) {
+      function parseBlock(startIdx, baseIndent) {
+        const stmts = [];
+        let i = startIdx;
+
+        while (i < lines.length) {
+          const line = lines[i];
+          const indent = line.match(/^\s*/)[0].length;
+          const trimmed = line.trim();
+
+          if (indent < baseIndent) break;
+          if (indent > baseIndent) {
+            i++;
+            continue;
+          }
+
+          if (trimmed.startsWith('if ') && trimmed.endsWith(':')) {
+            const cond = trimmed.slice(3, -1).trim();
+            const yesRes = parseBlock(i + 1, baseIndent + 4);
+            i = yesRes.nextIdx;
+
+            const elseIfs = [];
+            let noStmts = [];
+
+            while (i < lines.length) {
+              const nextLine = lines[i];
+              const nextIndent = nextLine.match(/^\s*/)[0].length;
+              const nextTrim = nextLine.trim();
+              if (nextIndent !== baseIndent) break;
+
+              if (nextTrim.startsWith('elif ') && nextTrim.endsWith(':')) {
+                const eiCond = nextTrim.slice(5, -1).trim();
+                const eiRes = parseBlock(i + 1, baseIndent + 4);
+                elseIfs.push({ condition: eiCond, stmts: eiRes.stmts });
+                i = eiRes.nextIdx;
+              } else if (nextTrim === 'else:') {
+                const elseRes = parseBlock(i + 1, baseIndent + 4);
+                noStmts = elseRes.stmts;
+                i = elseRes.nextIdx;
+                break;
+              } else {
+                break;
+              }
+            }
+
+            stmts.push({ kind: 'decision', condition: cond, yesStmts: yesRes.stmts, elseIfs, noStmts });
+          } else if (trimmed === 'pass') {
+            i++;
+          } else {
+            const parsed = classifyStatement(trimmed, 'python');
+            if (parsed) stmts.push(parsed);
+            i++;
+          }
+        }
+        return { stmts, nextIdx: i };
+      }
+
+      // Normalize 2-space indents to 4-space if needed
+      const normalized = lines.map(l => {
+        const spaces = l.match(/^\s*/)[0].length;
+        return ' '.repeat(spaces) + l.trim();
+      });
+      // Detect min non-zero indent unit
+      let indentUnit = 4;
+      for (const l of normalized) {
+        const sp = l.match(/^\s*/)[0].length;
+        if (sp > 0) { indentUnit = sp; break; }
+      }
+      const rescaled = normalized.map(l => {
+        const sp = l.match(/^\s*/)[0].length;
+        const level = Math.round(sp / indentUnit);
+        return '    '.repeat(level) + l.trim();
+      });
+
+      return parseBlock(0, 0).stmts;
+    }
+
+    // Parse C / C++ brace-based blocks inside main()
+    function parseCLikeLines(lines) {
+      // Extract body inside int main() { ... } if present
+      let codeText = lines.join('\n');
+      const mainMatch = codeText.match(/int\s+main\s*\([^)]*\)\s*\{([\s\S]*)\}\s*$/);
+      if (mainMatch) {
+        codeText = mainMatch[1];
+      }
+
+      // Tokenize into structured lines by splitting braces cleanly
+      const expanded = codeText
+        .replace(/\}\s*else\s+if\s*\(/g, '}\nelse if (')
+        .replace(/\}\s*else\s*\{/g, '}\nelse {')
+        .replace(/\{/g, ' {\n')
+        .replace(/\}/g, '\n}\n')
+        .split('\n')
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      function parseBraceBlock(startIdx) {
+        const stmts = [];
+        let i = startIdx;
+
+        while (i < expanded.length) {
+          const line = expanded[i];
+          if (line === '}') {
+            return { stmts, nextIdx: i + 1 };
+          }
+
+          const ifMatch = line.match(/^if\s*\((.+)\)\s*\{$/);
+          if (ifMatch) {
+            const cond = ifMatch[1].trim();
+            const yesRes = parseBraceBlock(i + 1);
+            i = yesRes.nextIdx;
+
+            const elseIfs = [];
+            let noStmts = [];
+
+            while (i < expanded.length) {
+              const nextLine = expanded[i];
+              const eiMatch = nextLine.match(/^else\s+if\s*\((.+)\)\s*\{$/);
+              if (eiMatch) {
+                const eiCond = eiMatch[1].trim();
+                const eiRes = parseBraceBlock(i + 1);
+                elseIfs.push({ condition: eiCond, stmts: eiRes.stmts });
+                i = eiRes.nextIdx;
+              } else if (/^else\s*\{$/.test(nextLine)) {
+                const elseRes = parseBraceBlock(i + 1);
+                noStmts = elseRes.stmts;
+                i = elseRes.nextIdx;
+                break;
+              } else {
+                break;
+              }
+            }
+
+            stmts.push({ kind: 'decision', condition: cond, yesStmts: yesRes.stmts, elseIfs, noStmts });
+          } else {
+            const cleanStmt = line.replace(/;$/, '').trim();
+            if (cleanStmt && !/^return\b/.test(cleanStmt) && !cleanStmt.startsWith('#include') && !cleanStmt.startsWith('using namespace')) {
+              const parsed = classifyStatement(cleanStmt, 'c');
+              if (parsed) stmts.push(parsed);
+            }
+            i++;
+          }
+        }
+        return { stmts, nextIdx: i };
+      }
+
+      return parseBraceBlock(0).stmts;
+    }
+
+    // Classify a single statement into input, output, or process
+    function classifyStatement(stmt, lang) {
+      // Python input: x = int(input(...)) or x = input(...)
+      const pyInput = stmt.match(/^([a-zA-Z_]\w*)\s*=\s*(?:(int|float)\s*\(\s*)?input\s*\((.*)\)\s*\)?$/);
+      if (pyInput) {
+        const varName = pyInput[1];
+        const varType = pyInput[2] || 'string';
+        return { kind: 'input', varName, varType, label: `รับค่า ${varName}` };
+      }
+
+      // C scanf: scanf("%d", &score)
+      const cScanf = stmt.match(/^scanf\s*\(\s*"([^"]+)"\s*,\s*&?([a-zA-Z_]\w*)\s*\)$/);
+      if (cScanf) {
+        const fmt = cScanf[1];
+        const varName = cScanf[2];
+        const varType = fmt.includes('f') ? 'float' : fmt.includes('s') ? 'string' : 'int';
+        return { kind: 'input', varName, varType, label: `รับค่า ${varName}` };
+      }
+
+      // C++ cin: cin >> score
+      const cppCin = stmt.match(/^cin\s*>>\s*([a-zA-Z_]\w*)$/);
+      if (cppCin) {
+        const varName = cppCin[1];
+        return { kind: 'input', varName, varType: 'int', label: `รับค่า ${varName}` };
+      }
+
+      // Python print(...)
+      const pyPrint = stmt.match(/^print\s*\((.+)\)$/);
+      if (pyPrint) {
+        const expr = pyPrint[1].trim();
+        return { kind: 'output', outputExpr: expr, label: `แสดงผล ${expr}` };
+      }
+
+      // C printf(...)
+      const cPrintf = stmt.match(/^printf\s*\((.+)\)$/);
+      if (cPrintf) {
+        const inner = cPrintf[1].trim();
+        // Skip prompt printf right before scanf if it starts with "Enter "
+        if (/^"Enter\s+[^"]+":\s*"$/.test(inner)) return null;
+        const commaIdx = inner.indexOf(',');
+        if (commaIdx !== -1) {
+          const expr = inner.slice(commaIdx + 1).trim();
+          return { kind: 'output', outputExpr: expr, label: `แสดงผล ${expr}` };
+        }
+        const cleanedStr = inner.replace(/\\n/g, '');
+        return { kind: 'output', outputExpr: cleanedStr, label: `แสดงผล ${cleanedStr}` };
+      }
+
+      // C++ cout << ...
+      const cppCout = stmt.match(/^cout\s*<<\s*(.+)$/);
+      if (cppCout) {
+        const expr = cppCout[1].replace(/<<\s*endl\s*$/, '').trim();
+        if (/^"Enter\s+[^"]+":\s*"$/.test(expr)) return null;
+        return { kind: 'output', outputExpr: expr, label: `แสดงผล ${expr}` };
+      }
+
+      // Variable declaration without assignment in C/C++: int score; or char name[100];
+      if (/^(int|float|double|string|char)\s+[a-zA-Z_]\w*(\[\d+\])?$/.test(stmt)) {
+        return null;
+      }
+
+      // Typed assignment in C/C++: int total = score + 10
+      const typedAssign = stmt.match(/^(int|float|double|string)\s+([a-zA-Z_]\w*)\s*=\s*(.+)$/);
+      if (typedAssign) {
+        const varType = typedAssign[1] === 'double' ? 'float' : typedAssign[1];
+        const varName = typedAssign[2];
+        const expr = typedAssign[3].trim();
+        return { kind: 'process', varName, varType, expr, label: `${varName} = ${expr}` };
+      }
+
+      // Standard assignment: total = score + 10
+      const assign = stmt.match(/^([a-zA-Z_]\w*)\s*=\s*(.+)$/);
+      if (assign) {
+        const varName = assign[1];
+        const expr = assign[2].trim();
+        return { kind: 'process', varName, varType: 'int', expr, label: `${varName} = ${expr}` };
+      }
+
+      return null;
+    }
+
+    function buildFlowchartFromAST(ast) {
+      const newNodes = [];
+      const newEdges = [];
+      let idCounter = 1;
+      let connectorCounter = 1;
+      const nextId = (prefix = 'n') => `${prefix}_${idCounter++}`;
+
+      const startId = nextId('start');
+      newNodes.push({
+        id: startId,
+        type: 'terminator',
+        subtype: 'start',
+        label: 'เริ่มต้น',
+        x: 320,
+        y: 28
+      });
+
+      function buildSequence(stmts, centerX, startY) {
+        let currY = startY;
+        let firstNodeId = null;
+        let prevOut = null; // { nodeId, port }
+
+        for (const stmt of stmts) {
+          if (stmt.kind === 'input' || stmt.kind === 'output') {
+            const id = nextId('io');
+            const w = NODE_DIMENSIONS.io.w;
+            newNodes.push({
+              id,
+              type: 'io',
+              subtype: stmt.kind,
+              label: stmt.label,
+              varName: stmt.varName,
+              varType: stmt.varType || 'int',
+              sampleValue: '75',
+              outputExpr: stmt.outputExpr,
+              x: Math.round(centerX - w / 2),
+              y: currY
+            });
+
+            if (!firstNodeId) firstNodeId = id;
+            if (prevOut) {
+              newEdges.push({ id: nextId('e'), from: prevOut.nodeId, fromPort: prevOut.port, to: id });
+            }
+            prevOut = { nodeId: id, port: 'out' };
+            currY += 96;
+          } else if (stmt.kind === 'process') {
+            const id = nextId('proc');
+            const w = NODE_DIMENSIONS.process.w;
+            newNodes.push({
+              id,
+              type: 'process',
+              label: stmt.label,
+              varName: stmt.varName,
+              varType: stmt.varType || 'int',
+              expr: stmt.expr,
+              x: Math.round(centerX - w / 2),
+              y: currY
+            });
+
+            if (!firstNodeId) firstNodeId = id;
+            if (prevOut) {
+              newEdges.push({ id: nextId('e'), from: prevOut.nodeId, fromPort: prevOut.port, to: id });
+            }
+            prevOut = { nodeId: id, port: 'out' };
+            currY += 94;
+          } else if (stmt.kind === 'decision') {
+            const decId = nextId('dec');
+            const decW = NODE_DIMENSIONS.decision.w;
+            const decH = NODE_DIMENSIONS.decision.h;
+
+            const decNode = {
+              id: decId,
+              type: 'decision',
+              label: stmt.condition,
+              condition: stmt.condition,
+              elseIfs: [],
+              x: Math.round(centerX - decW / 2),
+              y: currY
+            };
+            newNodes.push(decNode);
+
+            if (!firstNodeId) firstNodeId = decId;
+            if (prevOut) {
+              newEdges.push({ id: nextId('e'), from: prevOut.nodeId, fromPort: prevOut.port, to: decId });
+            }
+
+            const branchStartY = currY + decH + 56;
+            const hasElseIf = stmt.elseIfs && stmt.elseIfs.length > 0;
+            const spacing = 235;
+
+            // Left branch (Yes)
+            const leftX = centerX - spacing;
+            const yesChain = buildSequence(stmt.yesStmts || [], leftX, branchStartY);
+            if (yesChain.firstNodeId) {
+              newEdges.push({ id: nextId('e'), from: decId, fromPort: 'yes', to: yesChain.firstNodeId });
+            }
+
+            // Middle branch(es) (else if)
+            const elseIfTails = [];
+            if (hasElseIf) {
+              stmt.elseIfs.forEach((ei, idx) => {
+                const midX = centerX + idx * 210;
+                const eiChain = buildSequence(ei.stmts || [], midX, branchStartY);
+                if (eiChain.firstNodeId) {
+                  decNode.elseIfs.push({
+                    id: nextId('ei'),
+                    condition: ei.condition,
+                    targetId: eiChain.firstNodeId
+                  });
+                  if (eiChain.lastOut) elseIfTails.push(eiChain.lastOut);
+                }
+              });
+            }
+
+            // Right branch (No / else)
+            const rightX = centerX + (hasElseIf ? stmt.elseIfs.length * 210 : spacing);
+            const noChain = buildSequence(stmt.noStmts || [], rightX, branchStartY);
+            if (noChain.firstNodeId) {
+              newEdges.push({ id: nextId('e'), from: decId, fromPort: 'no', to: noChain.firstNodeId });
+            }
+
+            // Merge connector
+            const maxBranchY = Math.max(
+              branchStartY + 70,
+              yesChain.endY,
+              noChain.endY,
+              ...elseIfTails.map(() => branchStartY + 96)
+            );
+
+            const connId = nextId('conn');
+            const connW = NODE_DIMENSIONS.connector.w;
+            newNodes.push({
+              id: connId,
+              type: 'connector',
+              label: String(connectorCounter++),
+              x: Math.round(centerX - connW / 2),
+              y: maxBranchY + 12
+            });
+
+            if (yesChain.lastOut) {
+              newEdges.push({ id: nextId('e'), from: yesChain.lastOut.nodeId, fromPort: yesChain.lastOut.port, to: connId });
+            } else {
+              newEdges.push({ id: nextId('e'), from: decId, fromPort: 'yes', to: connId });
+            }
+
+            elseIfTails.forEach(tail => {
+              newEdges.push({ id: nextId('e'), from: tail.nodeId, fromPort: tail.port, to: connId });
+            });
+
+            if (noChain.lastOut) {
+              newEdges.push({ id: nextId('e'), from: noChain.lastOut.nodeId, fromPort: noChain.lastOut.port, to: connId });
+            } else {
+              newEdges.push({ id: nextId('e'), from: decId, fromPort: 'no', to: connId });
+            }
+
+            prevOut = { nodeId: connId, port: 'out' };
+            currY = maxBranchY + 86;
+          }
+        }
+
+        return { firstNodeId, lastOut: prevOut, endY: currY };
+      }
+
+      const mainChain = buildSequence(ast, 398, 112);
+
+      if (mainChain.firstNodeId) {
+        newEdges.push({ id: nextId('e'), from: startId, fromPort: 'out', to: mainChain.firstNodeId });
+      }
+
+      const endId = nextId('end');
+      newNodes.push({
+        id: endId,
+        type: 'terminator',
+        subtype: 'end',
+        label: 'สิ้นสุด',
+        x: 320,
+        y: mainChain.endY + 6
+      });
+
+      if (mainChain.lastOut) {
+        newEdges.push({ id: nextId('e'), from: mainChain.lastOut.nodeId, fromPort: mainChain.lastOut.port, to: endId });
+      } else {
+        newEdges.push({ id: nextId('e'), from: startId, fromPort: 'out', to: endId });
+      }
+
+      nodes = newNodes;
+      edges = newEdges;
+      selectedNodeId = null;
+      resetSimulationState();
+      renderAll(true); // Keep user's typed code intact while updating diagram
+    }
+
+    document.getElementById('btn-code-to-flow').addEventListener('click', () => {
+      try {
+        parseCodeToFlowchart(codeEditor.value, currentLang);
+        outputConsole.innerHTML = '';
+        logConsole(`⚡ แปลงโค้ด (${currentLang.toUpperCase()}) เป็นผังงานสำเร็จ (${nodes.length} สัญลักษณ์)`, 'step-info');
+      } catch (err) {
+        outputConsole.innerHTML = '';
+        logConsole(`❌ ${err.message}`, 'error');
+      }
+    });
 
     // --- Modal Editor ---
     const nodeModal = document.getElementById('node-modal');
@@ -1485,11 +1967,8 @@
     }
 
     document.getElementById('btn-edit-selected').addEventListener('click', () => {
-      if (selectedNodeId) {
-        openNodeEditor(selectedNodeId);
-      } else if (nodes.length > 0) {
-        openNodeEditor(nodes[0].id);
-      }
+      if (selectedNodeId) openNodeEditor(selectedNodeId);
+      else if (nodes.length > 0) openNodeEditor(nodes[0].id);
     });
 
     document.getElementById('btn-save-modal').addEventListener('click', () => {
@@ -1646,7 +2125,7 @@
     document.getElementById('btn-zoom-out').addEventListener('click', () => { scale = Math.max(0.4, +(scale - 0.1).toFixed(2)); updateViewportTransform(); });
     document.getElementById('btn-zoom-reset').addEventListener('click', () => { panX = 100; panY = 25; scale = 1; updateViewportTransform(); });
 
-    // --- Code Generator ---
+    // --- Flowchart to Code Generator ---
     function collectVariables() {
       const vars = new Map();
       nodes.forEach(n => {
@@ -1799,7 +2278,7 @@
     }
 
     function updateGeneratedCode() {
-      codeOutput.textContent = generateFullCode(currentLang);
+      codeEditor.value = generateFullCode(currentLang);
     }
 
     // --- Simulation ---
@@ -1987,8 +2466,19 @@
       });
     });
 
+    // Support Tab key inside code editor
+    codeEditor.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const start = codeEditor.selectionStart;
+        const end = codeEditor.selectionEnd;
+        codeEditor.value = codeEditor.value.substring(0, start) + '    ' + codeEditor.value.substring(end);
+        codeEditor.selectionStart = codeEditor.selectionEnd = start + 4;
+      }
+    });
+
     document.getElementById('btn-copy-code').addEventListener('click', () => {
-      navigator.clipboard.writeText(codeOutput.textContent);
+      navigator.clipboard.writeText(codeEditor.value);
       const btn = document.getElementById('btn-copy-code');
       btn.textContent = 'คัดลอกแล้ว!';
       setTimeout(() => (btn.textContent = 'คัดลอก'), 1400);
@@ -1996,7 +2486,7 @@
 
     document.getElementById('btn-download-code').addEventListener('click', () => {
       const extMap = { python: 'main.py', c: 'main.c', cpp: 'main.cpp' };
-      const blob = new Blob([codeOutput.textContent], { type: 'text/plain;charset=utf-8' });
+      const blob = new Blob([codeEditor.value], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
